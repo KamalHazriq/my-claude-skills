@@ -1,6 +1,6 @@
 # My Claude skills
 
-Tips I saved from Instagram, TikTok, YouTube and documents, turned into skills an AI can use. 25 cards on 5 shelves, plus one whole skill for sound effects.
+Tips I saved from Instagram, TikTok, YouTube and documents, turned into skills an AI can use. 36 cards on 7 shelves, plus two whole skills: one for sound effects and one for page design.
 
 ## Continue with another AI
 
@@ -26,5 +26,8 @@ Download [skills/my-skill-gallery.html](skills/my-skill-gallery.html) and open i
 |---|---|
 | [HANDOVER.md](HANDOVER.md) | Everything the next AI needs |
 | [HISTORY.md](HISTORY.md) | Every link, decision and test so far |
+| [INSTALLED.md](INSTALLED.md) | The other tools on my PC, such as FFmpeg and captions |
 | [skills/](skills) | The saved skills and the converter |
 | [tools/](tools) | A small script for checking demos |
+
+The skill `frontend-god-mode` is by [Shawn Chee](https://github.com/Shawnchee/frontend-god-mode), MIT.

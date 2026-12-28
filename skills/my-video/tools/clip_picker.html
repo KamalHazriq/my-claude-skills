@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%TITLE%</title><style>
+:root{--bg:#f3efe6;--ink:#1d2320;--dim:#5f665f;--card:#fffdf8;--line:#d9d3c5;--go:#155e4b;--cut:#c2361f;--part:#f2b705}
+@media(prefers-color-scheme:dark){:root{--bg:#161a18;--ink:#f2efe7;--dim:#a9b0a8;--card:#222825;--line:#39413c;--go:#2f9d7e;--cut:#f0705a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:48px;padding:0 14px;cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--part);outline-offset:2px}
+header,main{max-width:980px;margin:auto;padding:0 14px}h1{font-size:30px;line-height:1.1;margin:26px 0 6px;letter-spacing:-.01em}p{margin:0 0 16px;color:var(--dim)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px 8px}
+.c{position:relative;min-width:0}.c .s{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:#000}.c img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.c b{position:absolute;left:6px;top:6px;background:#000b;color:#fff;border-radius:6px;padding:0 8px;pointer-events:none}.c .x{width:100%;margin-top:5px;font-size:15px;min-height:44px}
+.c.off img{filter:grayscale(1) brightness(.35)}.c.off .x{background:var(--cut);border-color:var(--cut);color:#fff}.c.part .s{box-shadow:0 0 0 4px var(--part)}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}.bar div{max-width:952px;margin:auto;display:flex;gap:12px;align-items:center}.bar span{flex:1}.go{background:var(--go);border-color:var(--go);color:#fff;font-weight:600}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;height:100%;max-width:none;max-height:none}dialog::backdrop{background:#000a}
+#p[open]{display:flex;flex-direction:column;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}.r{display:flex;gap:8px;align-items:center;max-width:760px;width:100%;margin:0 auto}.r>*{flex:1}.r .n{overflow-wrap:anywhere;font-weight:600}.r .z{flex:none}
+.v{flex:1;min-height:0;display:grid;place-items:center}.v video,.v img{max-width:100%;max-height:100%;min-height:0;border-radius:10px;height:100%;object-fit:contain}.off2{filter:grayscale(1) brightness(.45)}[hidden]{display:none!important}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--go)}.t{font-variant-numeric:tabular-nums;color:var(--dim);font-size:15px}
+#o[open]{max-width:560px;height:auto;margin:auto auto 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}textarea{width:100%;font:inherit;font-size:16px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0 12px}
+</style><header><h1>%TITLE%</h1><p>Tap a picture to watch it. Tap Cut on the ones you don't want. Then copy the list and paste it in the chat.</p></header><main id="m"></main>
+<div class="bar"><div><span id="s" aria-live="polite"></span><button class="go" id="copy">Copy my list</button></div></div>
+<dialog id="p" aria-label="Clip"><div class="r"><span class="n" id="nm"></span><button class="z" id="mu">Sound on</button><button class="z" id="cl">Close</button></div><div class="v"><video id="v" playsinline muted loop></video><img id="im" alt=""></div>
+<div id="vc"><div class="r t"><span id="now"></span><span id="use" style="text-align:right"></span></div><div class="r"><input type="range" id="sk" min="0" max="1000" value="0" aria-label="Position in the clip"></div><div class="r"><button id="pp">Pause</button><button id="st">Start here</button><button id="en">End here</button></div></div>
+<div class="r"><button id="bk">Back</button><button id="ct"></button><button id="nx">Next</button></div></dialog>
+<dialog id="o" aria-label="Your list"><label for="nt">Anything else? (optional)</label><textarea id="nt" rows="2"></textarea><label for="tx">Your list</label><textarea id="tx" rows="7" readonly></textarea><div class="r"><button id="ok">Keep picking</button><button class="go" id="c2">Copy</button></div></dialog>
+<script>
+const D=%DATA%,K=%KEY%,$=i=>document.getElementById(i),v=$("v"),by={},U={};let S={},cur=0,drag=0;D.forEach((d,i)=>by[d.n]=i);
+try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const m=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),g=n=>S[n]||(S[n]={}),save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},nm=d=>d.f.replace(/\.[^.]+$/,"");
+D.forEach((d,i)=>{const c=document.createElement("div");c.className="c";c.id="k"+d.n;c.innerHTML='<button class="s"><img alt="" loading="lazy"></button><b></b><button class="x"></button>';c.querySelector("img").src="data:image/jpeg;base64,"+d.j;c.querySelector(".s").setAttribute("aria-label","Watch "+d.n);c.querySelector("b").textContent=d.n+(d.l?"  "+m(d.l):"");c.querySelector(".s").onclick=()=>open_(i);c.querySelector(".x").onclick=()=>cut(d.n);$("m").append(c)});
+function draw(){let k=0;D.forEach(d=>{const q=S[d.n]||{},c=$("k"+d.n);c.classList.toggle("off",!!q.x);c.classList.toggle("part",!q.x&&(q.a!=null||q.b!=null));const x=c.querySelector(".x");x.textContent=q.x?"Cut, tap to keep":"Cut";x.setAttribute("aria-label",(q.x?"Keep ":"Cut ")+d.n);k+=!!q.x});$("s").textContent=k?`${k} cut, ${D.length-k} kept`:`${D.length} kept`;
+const d=D[cur],q=S[d.n]||{};$("ct").textContent=q.x?"Keep it":"Cut it";v.className=$("im").className=q.x?"off2":"";$("use").textContent=q.a!=null||q.b!=null?`use ${m(q.a||0)} to ${m(q.b??d.l)}`:"";save()}
+function cut(n){const q=g(n);q.x=!q.x;draw()}
+function url(d){if(!U[d.n]){const s=atob(d.v),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);U[d.n]=URL.createObjectURL(new Blob([b],{type:"video/mp4"}))}return U[d.n]}
+function open_(i){cur=(i+D.length)%D.length;const d=D[cur];$("nm").textContent=d.n+"  "+nm(d);$("vc").hidden=v.hidden=!d.v;$("im").hidden=!!d.v;v.pause();if(d.v){v.src=url(d);v.play().catch(()=>{});$("pp").textContent="Pause"}else $("im").src="data:image/jpeg;base64,"+d.j;if(!$("p").open)$("p").showModal();draw()}
+v.ontimeupdate=()=>{const L=v.duration||1;if(!drag)$("sk").value=v.currentTime/L*1000;$("now").textContent=m(v.currentTime)+" of "+m(D[cur].l)};
+$("sk").oninput=e=>{drag=1;v.currentTime=e.target.value/1000*(v.duration||0)};$("sk").onchange=()=>drag=0;
+$("pp").onclick=()=>{v.paused?v.play():v.pause();$("pp").textContent=v.paused?"Play":"Pause"};$("mu").onclick=()=>{v.muted=!v.muted;$("mu").textContent=v.muted?"Sound on":"Sound off"};
+const one=x=>Math.round(x*10)/10;$("st").onclick=()=>{const q=g(D[cur].n);q.a=one(v.currentTime);if(q.b!=null&&q.b<=q.a)delete q.b;draw()};$("en").onclick=()=>{const q=g(D[cur].n);q.b=one(v.currentTime);if(q.a!=null&&q.a>=q.b)delete q.a;draw()};
+$("ct").onclick=()=>cut(D[cur].n);$("bk").onclick=()=>open_(cur-1);$("nx").onclick=()=>open_(cur+1);$("cl").onclick=()=>$("p").close();$("p").onclose=()=>v.pause();
+function list(){const w=d=>`${d.n} (${nm(d)})`,x=D.filter(d=>(S[d.n]||{}).x),p=D.filter(d=>{const q=S[d.n]||{};return!q.x&&(q.a!=null||q.b!=null)});return["My clip choices: "+document.title,"Cut: "+(x.map(w).join(", ")||"none"),p.length?"Use only part: "+p.map(d=>{const q=S[d.n];return`${w(d)} from ${q.a??0} s to ${q.b??d.l} s`}).join("; "):"","Keep all the others.",$("nt").value.trim()?"Note: "+$("nt").value.trim():""].filter(Boolean).join("\n")}
+$("copy").onclick=()=>{$("tx").value=list();$("c2").textContent="Copy";$("o").showModal()};$("nt").oninput=()=>$("tx").value=list();$("ok").onclick=()=>$("o").close();
+$("c2").onclick=async()=>{try{await navigator.clipboard.writeText($("tx").value)}catch(e){$("tx").select();document.execCommand("copy")}$("c2").textContent="Copied"};draw()
+</script></html>

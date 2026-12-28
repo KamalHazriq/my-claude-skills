@@ -19,6 +19,7 @@ Check here before reading a link. If the user sends one again, say which card it
 | 2 | [DgAH1s2DREU](https://www.instagram.com/p/DgAH1s2DREU/), 5 animation skills | @madiyarbegenov | All five already installed. The order to use them in was added to `pick-an-animation-library` |
 | 2 | [DgXo3X7DfxM](https://www.instagram.com/p/DgXo3X7DfxM/), 5 editing skills | @madiyarbegenov | `punch-zoom-hides-the-cut`, `reel-tight-cuts`, `captions-that-keep-up`, `edit-dna`, the music level in `sound-designer` |
 | 2 | [DhDQJfIkV22](https://www.instagram.com/p/DhDQJfIkV22/), 30 plugins in 5 squads | @theromanknox | `which-add-on` |
+| 3 | [Shawnchee/frontend-god-mode](https://github.com/Shawnchee/frontend-god-mode) | Shawn Chee | the skill `frontend-god-mode`, `which-design-skill`, the new gallery look |
 
 ## Setup
 
@@ -78,6 +79,34 @@ Tests:
 - They asked for this handover, with everything on GitHub.
 - The user created this repo as public. The files were first written for a private one, so personal paths and Mark's full text were taken out before the first push.
 
+## FFmpeg, captions and the tools already installed
+
+The user asked whether everything they gave was included, "like FFmpeg, captions", and to put it in the library.
+
+- Everything they had sent was already in. What was missing were the tools that were on the PC before.
+- New card `which-video-tool`: which tool for which video job, five FFmpeg commands that were each run on a test clip, and how to use the caption tool `vclip`.
+- New file `INSTALLED.md`: every other skill and tool on the PC, with links.
+- The gallery now makes the books a little narrower when there are many, so they stay on one row.
+- Their message also said "the address that I use". The next message made it clear: they meant the skills that they use.
+
+## The user's own chats, searched for what worked
+
+The user asked to look at other chat sessions, and to save the skills they used and the ones worth using again.
+
+- 30 chats on the PC were read, from July to December 2026: websites, apps, vlogs, an event video and PC clean-ups. Chats that ran only in the cloud are locked to the user's own devices and were not opened.
+- Ten new cards came out of them: `rate-it-make-it-10`, `interview-me-first`, `end-a-session`, `which-design-skill`, `clip-picker`, `posting-pack`, `jump-freeze-on-the-beat`, `event-recap`, `app-on-my-phone`, `clean-and-sort-a-disk`. The last two started the shelves Coding and Computer.
+- `clip-picker` has a small tool, `my-video/tools/clip_picker.py`, rebuilt from a page that worked in a vlog project. Tested with tall and wide clips, a photo, a broken file and odd file names. The buttons were pressed in Chrome.
+- The command in `jump-freeze-on-the-beat` was run on a test clip.
+- The sources of all video skills are now known. Each `SKILL.md` was compared with its repo and matched exactly.
+- No names, keys, money or company details were copied from the chats.
+
+## frontend-god-mode, and a new look for the gallery
+
+- The user sent [Shawnchee/frontend-god-mode](https://github.com/Shawnchee/frontend-god-mode) by Shawn Chee, MIT, commit `abae226`. Every file was read. It is text only, and nothing in it runs by itself. It is saved whole, with its licence, and one added note about its setup walkthrough.
+- Then they asked to upgrade the UI with it. "The UI" was read as the gallery page.
+- New: a bookcase with shelf names on the boards, the picked technique playing beside it, search with title matches first, and arrow keys. The choices are in `skills/skill-converter/DESIGN.md`.
+- Checked at 320, 390, 820, 1024, 1280, 1440 and 1920 pixels wide, in light and dark. No sideways scrolling, no title cut off, no script errors. Search, filter, no results, show all, copy box and recipe window work.
+
 ## Every message from the user
 
 Word for word, in order. Tracking codes at the end of links are left out.
@@ -109,3 +138,11 @@ Word for word, in order. Tracking codes at the end of links are left out.
 10. > I made the public GitHub repository KamalHazriq/my-claude-skills: https://github.com/KamalHazriq/my-claude-skills.git
     >
     > It has only a README. Please add it to this session with add_repo, and go on with what I asked. It’s new, so push to its default branch, with no pull request.
+
+11. > did you include all the skills that I gave to you already, like FFmpeg, captions, and the address that I use? Please insert it in the skills library.
+
+12. > I want you to look over other chat sessions. I want you to look over what skills I have used or Claude has used to achieve what I wanted. So the skills consist of what I use and what you deem is good to be used in the future.
+
+13. > https://github.com/Shawnchee/frontend-god-mode this skill?
+
+14. > upgrade the ui with the frontend god mode skill too

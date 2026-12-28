@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#bfe3ee;font-family:"Segoe UI",Arial,sans-serif}
+#v{position:absolute;left:50%;top:45%;width:122vh;height:68.6vh;transform:translate(-50%,-50%);border-radius:3vh;overflow:hidden;background:#12303b;box-shadow:0 2.4vh 6vh #12303b55;transition:width .6s cubic-bezier(.6,0,.15,1),height .6s cubic-bezier(.6,0,.15,1),top .6s cubic-bezier(.6,0,.15,1)}
+#v svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#b{height:100%;filter:blur(3vh) brightness(.8)}#p{width:100%}
+#c{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-weight:800;font-size:7vh;color:#fff;-webkit-text-stroke:1.6vh #12303b;paint-order:stroke fill;opacity:0}
+#t{position:absolute;left:50%;bottom:4vh;width:122vh;height:6vh;margin-left:-61vh;border-radius:2vh;background:#12303b22;transition:opacity .3s}
+#t i{position:absolute;top:0;bottom:0;left:0;right:0;border-radius:2vh;background:#e8562a;transition:left .5s cubic-bezier(.6,0,.15,1),right .5s cubic-bezier(.6,0,.15,1)}
+.tall #v{width:50vh;height:88.8vh;top:50%}.tall #t{opacity:0}.cut #t i{left:22%;right:30%}
+</style><div id="v"><svg id="b" viewBox="0 0 160 90"><use href="#s"/></svg><svg id="p" viewBox="0 0 160 90"><g id="s"><rect width="160" height="90" fill="#ffcf8a"/><circle cx="122" cy="30" r="13" fill="#fff3d6"/><path d="M0 62q34-26 72-6t88-10v44H0z" fill="#5aa17f"/><path d="M0 76q50-18 160-2v16H0z" fill="#2f6f5a"/><g id="m"><rect x="48" y="50" width="24" height="26" rx="9" fill="#e8562a"/><circle cx="60" cy="40" r="10" fill="#8a5a3c"/><path d="M50 38a10 10 0 0 1 20 0z" fill="#2a1a12"/></g></g></svg><div id="c"></div></div><div id="t"><i></i></div><script>
+const d=document.body,c=document.getElementById("c"),m=document.getElementById("m"),w=ms=>new Promise(r=>setTimeout(r,ms));
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){d.className="cut tall";c.textContent="ready";c.style.opacity=1}else{
+setInterval(()=>m.setAttribute("transform",`translate(0 ${2*Math.sin(performance.now()/170)})`),33);
+(async()=>{for(;;){d.className="";await w(700);d.className="cut";await w(900);d.className="cut tall";await w(850);
+for(const x of["trim it","turn it","caption it"]){c.textContent=x;c.style.opacity=1;await w(560)}await w(700);c.style.opacity=0;await w(120)}})()}
+</script>
