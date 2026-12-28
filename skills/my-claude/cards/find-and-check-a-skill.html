@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#f3d9c6;font-family:"Segoe UI",Arial,sans-serif}
+#g{position:absolute;inset:-4vh -3vw;display:grid;grid-template-columns:repeat(6,1fr);gap:3vh 2.2vw}
+#g i{border-radius:2vh;background:#fffaf4;box-shadow:0 .8vh 2vh #8a4a2022;position:relative;transition:opacity .4s,background .3s}
+#g i:before{content:"";position:absolute;left:14%;top:16%;width:26%;aspect-ratio:1;border-radius:26%;background:var(--c)}
+#g i:after{content:"";position:absolute;left:14%;right:22%;bottom:14%;height:11%;border-radius:9vh;background:#e4d3c5;box-shadow:0 -5vh 0 #e4d3c5}
+#g i.d{opacity:.28}#g i.no{background:#f7c3b4}#g i.y{background:#d6f2e2;box-shadow:0 0 0 1vh #16966f}
+#l{position:absolute;left:0;top:0;width:27vh;height:27vh;margin:-13.5vh;transition:transform .42s cubic-bezier(.5,0,.15,1)}
+</style><div id="g"></div><svg id="l" viewBox="0 0 100 100"><path d="M70 70l24 24" stroke="#2a1a12" stroke-width="12" stroke-linecap="round"/><circle cx="44" cy="44" r="34" fill="#ffffff44" stroke="#2a1a12" stroke-width="9"/></svg><script>
+const g=document.getElementById("g"),l=document.getElementById("l"),C=["#e8562a","#2f6f6a","#f2a33c","#6a4c8c","#3c7dc4"],w=ms=>new Promise(r=>setTimeout(r,ms));
+for(let i=0;i<24;i++){const e=document.createElement("i");e.style.setProperty("--c",C[(i*7+3)%5]);g.append(e)}const E=[...g.children],P=[7,16,10],
+at=e=>{const r=e.getBoundingClientRect();l.style.transform=`translate(${r.x+r.width/2}px,${r.y+r.height/2}px)`};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){E.forEach((e,i)=>i!=10&&e.classList.add("d"));E[10].className="y";at(E[10])}else(async()=>{for(;;){
+for(const i of[1,14,21,4]){at(E[i]);await w(430)}E.forEach((e,i)=>P.includes(i)||e.classList.add("d"));await w(350);
+for(const i of P){at(E[i]);await w(520);E[i].classList.add(i==10?"y":"no");await w(280)}E[7].classList.add("d");E[16].classList.add("d");await w(1500);E.forEach(e=>e.className="");await w(300)}})()
+</script>

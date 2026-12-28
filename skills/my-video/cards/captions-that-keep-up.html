@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#5b6f63;font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+svg{position:absolute;inset:0;width:100%;height:100%}
+#c{position:absolute;left:0;right:0;top:70%;text-align:center;font-weight:800;font-size:min(13vh,9vw);color:#fff;-webkit-text-stroke:.2em #000;paint-order:stroke fill;white-space:nowrap;opacity:0}
+</style><svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice"><rect width="360" height="240" fill="#6d8375"/><rect y="150" width="360" height="90" fill="#4d6056"/>
+<rect x="24" y="30" width="74" height="92" rx="4" fill="#d9cba3"/><path d="M34 112l20-34 16 20 10-12 12 26z" fill="#7c9a86"/>
+<rect x="276" y="96" width="50" height="60" rx="4" fill="#b9603f"/><path d="M300 96c-22-20-20-44-8-58 4 16 10 22 10 58zm2 0c0-30 12-40 26-44 0 20-8 36-26 44z" fill="#2f5b43"/>
+<g id="b"><path d="M96 240c2-60 34-82 84-82s82 22 84 82z" fill="#e9e2d3"/><rect x="164" y="128" width="32" height="42" fill="#a86f4d"/>
+<ellipse cx="180" cy="88" rx="40" ry="48" fill="#bd8259"/><path d="M138 92c-10-56 20-68 44-68s50 16 42 68c-6-26-16-36-44-38-24 2-36 14-42 38z" fill="#1d1512"/>
+<circle cx="165" cy="88" r="4" fill="#1d1009"/><circle cx="195" cy="88" r="4" fill="#1d1009"/><ellipse id="m" cx="180" cy="113" rx="10" ry="3.4" fill="#7a332b"/></g></svg><div id="c"></div><script>
+const c=document.getElementById("c"),m=document.getElementById("m"),b=document.getElementById("b"),w=ms=>new Promise(r=>setTimeout(r,ms)),
+Q=[["THREE WORDS",620],["AT A TIME",560],["ON THE BEAT",600],["OF YOUR VOICE",720],["",420],["NEVER LATE",760]];
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){c.textContent=Q[0][0];c.style.opacity=1}else{
+m.style.transformOrigin="180px 113px";b.style.transformOrigin="180px 240px";b.animate([{transform:"rotate(-1.2deg)"},{transform:"rotate(1.4deg)"}],{duration:900,iterations:1/0,direction:"alternate",easing:"ease-in-out"});
+(async()=>{for(;;)for(const[x,d]of Q){c.textContent=x;if(x){m.animate([{transform:"scale(1,1)"},{transform:"scale(.8,2.8)"},{transform:"scale(1,1)"}],{duration:d/3,iterations:3});
+c.animate([{opacity:0},{opacity:1,offset:60/d},{opacity:1,offset:1-40/d},{opacity:0}],{duration:d})}await w(d+20)}})()}
+</script>

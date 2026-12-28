@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#7fb9d6}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.b{stroke:#f4eee2;stroke-width:9;stroke-linejoin:round;paint-order:stroke}g{filter:drop-shadow(0 4px 3px #0b2c3d55)}
+</style><svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice">
+<path d="M-10 196 24 188 60 195 98 184 140 193 182 183 226 194 268 185 312 194 370 186V250H-10z" fill="#f4eee2"/>
+<g data-x="282" data-y="58" data-d=".15"><circle class="b" r="25" fill="#f0b429"/></g>
+<g data-x="84" data-y="70" data-d=".5"><path class="b" d="M-42 14c-10-2-12-20 4-22 2-16 26-20 34-6 12-8 28 2 26 14 12 2 10 14 0 14z" fill="#fff"/></g>
+<g data-x="180" data-y="142" data-d=".28"><path class="b" d="M-46 62V2L-22-14V-44L-6-66 10-44V-14L46 2V62z" fill="#d9583b"/><path d="M-46 62V2L-22-14V62z" fill="#a83c26"/><path d="M-10 62V34q9-13 18 0V62z" fill="#3a1a12"/><circle cx="-6" cy="-26" r="8" fill="#f4eee2"/><path d="M-6-26v-5M-6-26h4" stroke="#3a1a12" stroke-width="2"/><path d="M20 14h12v14H20z" fill="#f0b429"/></g>
+<g data-x="76" data-y="170" data-d=".62"><path class="b" d="M-5 34V8C-30 8-32-18-14-24-14-46 16-46 16-24 34-18 30 8 6 8V34z" fill="#2f7a4f"/></g>
+<g data-x="292" data-y="172" data-d=".74"><path class="b" d="M-34 10q2-20 18-20l8-14h22l10 14q14 2 14 20z" fill="#223a5e"/><circle class="b" cx="-16" cy="14" r="9" fill="#16181d"/><circle class="b" cx="20" cy="14" r="9" fill="#16181d"/></g>
+</svg><script>
+const G=[...document.querySelectorAll("g")],hold=(t,n=3)=>Math.floor(t*30/n)*n/30,back=p=>1+2.7*(p-1)**3+1.7*(p-1)**2,L=4.6,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function f(ms){const t=still?3:ms/1000%L,o=t>L-.5?(t-L+.5)/.5:0;G.forEach((g,i)=>{const h=hold(t),p=Math.max(0,Math.min(1,(h-g.dataset.d)/.62)),b=back(p),s=still?0:2.2*Math.sin(Math.PI*2*.6*hold(ms/1000)+i*1.7);
+g.setAttribute("transform",`translate(${g.dataset.x} ${+g.dataset.y+230*(1-b)+260*hold(o*10)/10*o}) rotate(${14*(1-b)+s})`)});if(!still)requestAnimationFrame(f)}f(0)
+</script>

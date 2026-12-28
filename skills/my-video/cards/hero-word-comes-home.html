@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#f4efe9;display:grid;place-items:center;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#16181d}
+h1{margin:0;font-size:min(17vh,10.500vw);font-weight:750;letter-spacing:-.04em;line-height:1.12;text-align:center;width:min(94vw,8.6em)}
+h1 span{display:inline-block;opacity:0;margin:0 .1em}h1 .h{color:#d6379a;font-weight:850}
+</style><h1><span>It</span><span>writes</span><span>the</span><span>whole</span><span class="h">menu</span><span>for</span><span>you</span></h1>
+<script>
+const H=document.querySelector("h1"),S=[...H.children],w=ms=>new Promise(r=>setTimeout(r,ms)),o={fill:"forwards"};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)S.forEach(s=>s.style.opacity=1);else(async()=>{for(;;){const A=[];await w(250);
+for(const s of S){if(s.className!="h"){A.push(s.animate([{opacity:0,transform:"translateY(3vh)",filter:"blur(6px)",color:"#b9b4ae"},{opacity:1,transform:"none",filter:"blur(0)",color:"#16181d"}],{duration:260,easing:"ease-out",...o}));await w(210);continue}
+const r=s.getBoundingClientRect(),h=H.getBoundingClientRect(),f=`translate(${h.x+h.width/2-r.x-r.width/2}px,${h.y+h.height/2-r.y-r.height/2}px) scale(2.700)`;
+const d=S.slice(0,4).map(x=>x.animate([{opacity:1},{opacity:.16}],{duration:160,...o}));
+A.push(s.animate([{opacity:0,transform:f+" translateY(2vh)",filter:"blur(10px)"},{opacity:1,transform:f,filter:"blur(0)"}],{duration:240,easing:"ease-out",...o}));await w(760);
+d.forEach(x=>x.reverse());A.push(s.animate([{opacity:1,transform:f},{opacity:1,transform:"none"}],{duration:450,easing:"cubic-bezier(.75,0,.18,1)",...o}));await w(460)}
+await w(1700);await Promise.all(S.map(s=>s.animate([{opacity:1},{opacity:0}],{duration:220,...o}).finished));S.forEach(s=>s.getAnimations().forEach(a=>a.cancel()));A.forEach(a=>a.cancel())}})()
+</script>

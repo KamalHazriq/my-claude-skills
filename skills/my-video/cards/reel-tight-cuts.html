@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#14171c;display:grid;align-content:center;gap:8vh;font-family:"Segoe UI",Arial,sans-serif}
+#n{text-align:center;color:#f4f1ea;font-size:min(24vh,17vw);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+#r{display:flex;justify-content:center;height:30vh;padding:0 4vw}
+.b{display:flex;align-items:center;justify-content:space-evenly;border-radius:5px;background:#ffb454;overflow:hidden;transition:width .45s cubic-bezier(.5,0,.1,1),margin .45s,background .2s,opacity .45s;margin-right:3px}
+.b i{width:2px;border-radius:2px;background:#4a2c00;flex:none}
+.g{background:repeating-linear-gradient(115deg,#2a3038 0 4px,#1d2228 4px 9px)}.x{background:#e5604d}.x i{background:#4a100a}.o{width:0!important;margin:0;opacity:0}
+</style><div id="n">3:04</div><div id="r"></div><script>
+const r=document.getElementById("r"),n=document.getElementById("n"),w=ms=>new Promise(r=>setTimeout(r,ms)),
+D=[["b",11],["g",7],["r",9],["g",5],["r",10],["g",6],["b",12],["u",4],["g",6],["b",10],["g",5],["b",9]];let h=7;
+const E=D.map(([k,v])=>{const d=document.createElement("div");d.className="b"+(k=="g"?" g":"");d.style.width=v*.86+"vw";d.k=k;if(k!="g")for(let i=0;i<v*.8;i++){h=(h*73+41)%97;const e=document.createElement("i");e.style.height=22+h*.65+"%";d.append(e)}r.append(d);return d});
+const f=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0"),
+to=(a,b)=>{const t0=performance.now();(function q(t){const p=Math.min(1,Math.max(0,(t-t0)/450));n.textContent=f(a+(b-a)*p);if(p<1)requestAnimationFrame(q)})(t0)},
+cut=(k,a,b)=>{E.filter(e=>e.k==k).forEach(e=>e.classList.add("o"));to(a,b)};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){E.forEach(e=>e.k!="b"&&e.classList.add("o"));n.textContent="0:48"}else(async()=>{for(;;){
+await w(700);E.forEach(e=>"ru".includes(e.k)&&e.classList.add("x"));await w(450);cut("r",184,121);await w(620);cut("u",121,112);await w(560);cut("g",112,48);await w(1700);
+E.forEach(e=>e.classList.remove("o","x"));n.textContent="3:04";await w(300)}})()
+</script>

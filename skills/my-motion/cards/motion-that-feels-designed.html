@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:#f2d64b}
+.h{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1.5fr 1fr;gap:3vmin;padding:12vmin 7vmin}
+.h:first-child{background:#dcd8cf}.h i{border-radius:3vmin;background:#a9a498}.h i:nth-child(1){grid-column:1/5}#d i{background:#1d1a3a}#d i:nth-child(1){background:#ef4f3a}
+.h:first-child i{animation:f 4s infinite cubic-bezier(.33,1,.68,1) both}
+.h:first-child i:nth-child(2){animation-delay:.1s}.h:first-child i:nth-child(3){animation-delay:.2s}.h:first-child i:nth-child(4){animation-delay:.3s}.h:first-child i:nth-child(5){animation-delay:.4s}
+@keyframes f{0%{opacity:0;transform:translateY(4vh)}13%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){i{animation:none!important}}
+</style><div class="h"><i></i><i></i><i></i><i></i><i></i></div><div class="h" id="d"><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+const I=[...document.querySelectorAll("#d i")],w=ms=>new Promise(r=>setTimeout(r,ms));
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(async()=>{for(;;){const A=[];
+A.push(I[0].animate([{transform:"translateY(-90vh) rotate(-5deg)"},{transform:"none"}],{duration:900,easing:"cubic-bezier(.1,.75,.15,1)",fill:"both"}));
+[[.62,150],[.3,217],[.48,320],[.36,440]].forEach(([d,g],i)=>{const e=I[i+1];
+A.push(e.animate([{transform:`translateY(${d*100}vh) scale(.94)`},{transform:"translateY(-1.400vh) scale(1)",offset:.62},{transform:"none"}],{duration:420+d*420,delay:g,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"}))});
+await w(3300);[...I].reverse().forEach((e,i)=>A.push(e.animate([{transform:"none"},{transform:`translateY(${i==4?-95:75}vh)`}],{duration:330,delay:i*[0,28,50,85,110][i]/Math.max(i,1),easing:"cubic-bezier(.55,0,.9,.35)",fill:"both",composite:"replace"})));
+await w(700);A.forEach(a=>a.cancel())}})()
+</script>

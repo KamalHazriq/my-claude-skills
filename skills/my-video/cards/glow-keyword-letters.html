@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:radial-gradient(circle at 30% 40%,#7a3a24,#2a120c 75%);display:grid;place-items:center;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
+#l{letter-spacing:-.05em}.a{font-size:min(9vh,6vw);font-weight:500;letter-spacing:-.03em;margin-left:.3em;height:1.3em}.a span{opacity:0;margin-right:.28em}
+.k{font-size:min(34vh,19vw);font-weight:850;line-height:.95;text-shadow:0 0 .1em #fff9,0 0 .45em #ff9d5cb3;white-space:nowrap}.k span{display:inline-block;opacity:0}
+.u{height:.9vh;width:22vh;border-radius:1vh;background:#ff9d5c;margin:6vh 0 0 1vh;transform:scaleX(0);transform-origin:0 50%}
+</style><div id="l"><div class="a"><span>it</span><span>all</span><span>comes</span><span>down</span><span>to</span></div><div class="k" aria-label="patience"></div><div class="u"></div></div>
+<script>
+const $=q=>document.querySelector(q),k=$(".k"),l=$("#l"),A=[...document.querySelectorAll(".a span")],w=ms=>new Promise(r=>setTimeout(r,ms));
+k.innerHTML=[..."patience"].map(c=>`<span aria-hidden="true">${c}</span>`).join("");const K=[...k.children],o={fill:"forwards"};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){[...A,...K].forEach(e=>e.style.opacity=1);$(".u").style.transform="none"}else(async()=>{for(;;){const R=[];
+R.push(l.animate([{transform:"none"},{transform:"translateX(1.500vw) scale(1.035)"}],{duration:3600,...o}));
+for(const a of A){R.push(a.animate([{opacity:0},{opacity:1}],{duration:60,...o}));await w(150)}
+K.forEach((c,i)=>R.push(c.animate([{opacity:0,transform:"scale(.28)",filter:"blur(12px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:240,delay:i*70,easing:"cubic-bezier(.33,1,.68,1)",fill:"both"})));await w(720);
+R.push($(".u").animate([{transform:"scaleX(0)"},{transform:"none"}],{duration:300,easing:"cubic-bezier(.22,1,.36,1)",...o}));await w(1700);
+await l.animate([{transform:"translateX(1.500vw) scale(1.035)",opacity:1,filter:"blur(0)"},{transform:"translateX(9vw) scale(1.12,1.035)",opacity:0,filter:"blur(14px)"}],{duration:240,easing:"cubic-bezier(.55,0,1,.45)",...o}).finished;
+R.forEach(r=>r.cancel());await w(250);l.getAnimations().forEach(x=>x.cancel())}})()
+</script>

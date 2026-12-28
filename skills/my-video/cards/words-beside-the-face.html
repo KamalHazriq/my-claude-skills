@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#26343a;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.s{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,#5b7a80,#1d282d 72%)}
+svg{position:absolute;left:50%;bottom:-3vh;height:78vh;transform:translateX(-50%);transform-origin:50% 60%}
+.g{position:absolute;top:27vh;line-height:.95;text-shadow:0 .3vh 2vh #0006}.L{right:calc(50% + 26vh)}.R{left:calc(50% + 26vh)}
+.g em{display:block;font-weight:500;font-size:min(8vh,4.6vw);letter-spacing:-.02em}.g b{display:block;font-weight:850;font-size:min(18vh,9.500vw);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.g .o{color:#ff9142}.g>*{opacity:0}
+</style><div class="s" id="s"><svg viewBox="0 0 200 210"><path fill="#e7dfd0" d="M6 212c0-50 36-76 94-76s94 26 94 76z"/><path fill="#c98d68" d="M82 108h36v34q-18 16-36 0z"/><path fill="#d79c76" d="M100 26c25 0 40 18 40 45 0 29-18 54-40 54S60 100 60 71c0-27 15-45 40-45z"/><path fill="#3a2015" d="M52 120c-8-60-4-106 48-106s56 46 48 106c-6 4-14 2-16-4 8-24 8-44-2-62-18 8-42 8-60 0-10 18-10 38-2 62-2 6-10 8-16 4z"/></svg></div>
+<div class="g L"><em>we answer</em><b class="o" id="n">0</b></div><div class="g R"><em>calls before</em><b>lunch</b></div>
+<script>
+const E=[...document.querySelectorAll(".g>*")],n=document.getElementById("n"),sv=document.querySelector("svg"),w=ms=>new Promise(r=>setTimeout(r,ms));
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){E.forEach(e=>e.style.opacity=1);n.textContent=40}else(async()=>{let z=0;for(;;){z^=1;sv.style.transform=`translateX(-50%) scale(${z?1:1.14})`;n.textContent=0;await w(350);const A=[];
+for(const [i,e] of E.entries()){A.push(e.animate([{opacity:0,transform:"translateY(2vh)",filter:"blur(6px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:140,easing:"ease-out",fill:"forwards"}));
+if(e==n){const t=performance.now();await new Promise(r=>{const f=x=>{const p=Math.max(0,Math.min(1,(x-t)/550));n.textContent=Math.round(40*(1-(1-p)**3));p<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}else await w(330)}
+await w(1500);await Promise.all(E.map(e=>e.animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"}).finished));E.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));A.forEach(a=>a.cancel())}})()
+</script>

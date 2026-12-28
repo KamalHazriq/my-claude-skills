@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#20304f}
+svg{position:absolute;inset:0;width:100%;height:100%}.t{transition:transform .5s cubic-bezier(.5,0,.15,1),opacity .3s}
+</style><svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice"><rect x="96" y="126" width="168" height="84" rx="12" fill="#f4ead6"/>
+<g fill="#20304f"><circle cx="180" cy="168" r="24" id="h0"/><rect x="156" y="144" width="48" height="48" rx="5" id="h1"/><path d="M180 140l28 50h-56z" id="h2"/></g>
+<g id="p"></g></svg><script>
+const N="http:"+"//www.w3.org/2000/svg",p=document.getElementById("p"),H=[0,1,2].map(i=>document.getElementById("h"+i)),w=ms=>new Promise(r=>setTimeout(r,ms)),
+S=[["circle",{cx:0,cy:0,r:22},"#ff8b5e"],["rect",{x:-22,y:-22,width:44,height:44,rx:4},"#5fd0b5"],["path",{d:"M0-26l26 46h-52z"},"#ffc857"]],Y=[168,168,170],X=[88,180,272],
+T=S.map(([n,a,c],i)=>{const g=document.createElementNS(N,"g"),e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);e.setAttribute("fill",c);g.append(e);g.setAttribute("class","t");p.append(g);return g}),
+home=i=>T[i].style.transform=`translate(${X[i]}px,60px)`,show=j=>H.forEach((h,i)=>h.style.display=i==j?"":"none");[0,1,2].forEach(home);
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){show(1);T[1].style.transform=`translate(180px,${Y[1]}px)`}else(async()=>{for(;;)for(const[j,bad]of[[1,0],[2,1],[0,2]]){show(j);await w(480);
+T[bad].style.transform="translate(180px,112px)";await w(520);T[bad].animate([{translate:"0"},{translate:"-7px"},{translate:"7px"},{translate:"-5px"},{translate:"0"}],{duration:300});await w(320);home(bad);await w(260);
+T[j].style.transform=`translate(180px,${Y[j]}px)`;await w(1150);home(j);await w(420)}})()
+</script>

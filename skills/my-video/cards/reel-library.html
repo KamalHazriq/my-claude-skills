@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#e9dfc9;font-family:"Segoe UI",Arial,sans-serif;color:#2c2417}
+#c{position:absolute;left:50%;top:9vh;width:58vw;height:19vh;margin-left:-29vw;background:#fffdf6;border-radius:2.4vh;box-shadow:0 1.6vh 4vh #5a431a33;display:flex;align-items:center;gap:2.6vw;padding:0 3vw;box-sizing:border-box;font-size:min(7vh,4.7vw);font-weight:600;opacity:0;white-space:nowrap}
+#c i{flex:none;width:11vh;height:11vh;border-radius:1.6vh}
+.f{position:absolute;bottom:9vh;width:27vw;height:34vh}
+.f:before{content:"";position:absolute;left:0;top:-4vh;width:45%;height:8vh;border-radius:1.6vh 1.6vh 0 0;background:inherit;filter:brightness(.88)}
+.f div{position:absolute;inset:0;border-radius:0 2vh 2vh 2vh;background:inherit;display:flex;align-items:flex-end;padding:2.4vh 2vw;font-size:min(5.4vh,3.6vw);font-weight:600;color:#fff}
+</style><div class="f" style="left:6vw;background:#c4573a"><div>talking-head</div></div><div class="f" style="left:36.5vw;background:#2f6f6a"><div>b-roll</div></div><div class="f" style="left:67vw;background:#6a4c8c"><div>this reel</div></div>
+<div id="c"><i></i><span></span></div><script>
+const c=document.getElementById("c"),d=c.firstChild,t=c.lastChild,F=[...document.querySelectorAll(".f")],w=ms=>new Promise(r=>setTimeout(r,ms)),
+Q=[["IMG_4021","gym_deadlift",1],["IMG_4022","me_talking",0],["IMG_4023","app_screen",2]];
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=Q[0][1];d.style.background="#2f6f6a";c.style.opacity=1}else(async()=>{for(;;)for(const[a,b,i]of Q){
+const f=F[i];t.textContent=a;d.style.background="#b9ad92";const e={duration:260,fill:"forwards",easing:"cubic-bezier(.2,.8,.2,1)"};
+c.animate([{opacity:0,transform:"translateY(-14vh)"},{opacity:1,transform:"none"}],e);await w(520);
+for(let n=1;n<=b.length;n++){t.textContent=b.slice(0,n);await w(26)}d.style.background=getComputedStyle(f).backgroundColor;await w(330);
+const x=f.offsetLeft+f.offsetWidth/2-innerWidth/2;
+f.animate([{transform:"none"},{transform:"none",offset:.55},{transform:"scale(1.05)",offset:.75},{transform:"none"}],{duration:620});
+await c.animate([{opacity:1,transform:"none"},{opacity:1,transform:`translate(${x}px,46vh) scale(.36)`,offset:.92},{opacity:0,transform:`translate(${x}px,52vh) scale(.3)`}],{duration:460,fill:"forwards",easing:"cubic-bezier(.5,0,.3,1)"}).finished;await w(160)}})()
+</script>

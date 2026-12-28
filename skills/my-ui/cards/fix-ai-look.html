@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.p{position:absolute;inset:0;box-sizing:border-box}
+#a{background:radial-gradient(circle at 20% 10%,#7c3aed,transparent 55%),radial-gradient(circle at 90% 90%,#db2777,transparent 50%),#1a0b3b;color:#fff;text-align:center;padding:9vh 6vw}
+#a .g{display:inline-block;font-size:4.6vh;padding:1.6vh 3vw;border-radius:9vh;border:1px solid #c084fc;box-shadow:0 0 4vh #a855f7;letter-spacing:.08em}
+#a h1{font-size:min(14vh,9.4vw);line-height:1.02;font-weight:900;margin:5vh 0 6vh;background:linear-gradient(90deg,#a78bfa,#f472b6,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+#a u{display:inline-block;text-decoration:none;font-size:5vh;font-weight:700;padding:2.6vh 3.4vw;margin:0 .8vw;border-radius:9vh;background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 0 4vh #d946ef}
+#b{background:#eef0ea;color:#1d2420;clip-path:inset(0 100% 0 0)}
+#b h1{position:absolute;left:7vw;top:20vh;width:48vw;margin:0;font-weight:500;font-size:min(14vh,9.2vw);line-height:1;letter-spacing:-.035em}
+#b u{position:absolute;left:7vw;bottom:15vh;text-decoration:none;font-size:5.4vh;font-weight:500;padding:3vh 3.6vw;border-radius:1.8vh;background:#1d2420;color:#eef0ea}
+#b svg{position:absolute;right:-21vw;top:50%;height:98vh;translate:0 -50%}
+#w{transform-origin:100px 100px}
+#e{position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff;box-shadow:0 0 0 1px #0003}
+</style><div class="p" id="a"><span class="g">✨ INTRODUCING 2.0</span><h1>Supercharge your ride 🚀</h1><u>Start now 🔥</u><u>Demo</u><u>Pricing</u></div>
+<div class="p" id="b"><h1>Bikes fixed the same day</h1><u>Book a repair</u><svg viewBox="0 0 200 200"><g id="w"></g></svg></div><div id="e"></div><script>
+const b=document.getElementById("b"),e=document.getElementById("e"),g=document.getElementById("w"),N="http:"+"//www.w3.org/2000/svg",w=ms=>new Promise(r=>setTimeout(r,ms)),
+add=(n,a)=>{const x=document.createElementNS(N,n);for(const k in a)x.setAttribute(k,a[k]);g.append(x)};
+add("circle",{cx:100,cy:100,r:88,fill:"none",stroke:"#1d2420","stroke-width":12});add("circle",{cx:100,cy:100,r:78,fill:"none",stroke:"#e8562a","stroke-width":6});
+for(let i=0;i<24;i++){const t=i*Math.PI/12;add("line",{x1:100+12*Math.cos(t+.7),y1:100+12*Math.sin(t+.7),x2:100+76*Math.cos(t),y2:100+76*Math.sin(t),stroke:"#7d8780","stroke-width":1.4})}
+add("circle",{cx:100,cy:100,r:13,fill:"#e8562a"});add("circle",{cx:100,cy:100,r:5,fill:"#eef0ea"});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){b.style.clipPath="none";e.remove()}else{g.animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:9000,iterations:1/0});
+(async()=>{const o={duration:900,fill:"forwards",easing:"cubic-bezier(.6,0,.2,1)"};for(;;){e.style.opacity=0;await w(1200);e.style.opacity=1;
+b.animate([{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],o);await e.animate([{left:"0"},{left:"100%"}],o).finished;await w(2300);
+b.animate([{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 100% 0 0)"}],o);await e.animate([{left:"100%"},{left:"0"}],o).finished}})()}
+</script>

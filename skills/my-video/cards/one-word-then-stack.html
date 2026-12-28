@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#101418;display:grid;place-items:center;font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:700;letter-spacing:-.03em}
+#z{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 110%,#46607a,#141a20 70%)}
+#z>*{grid-area:1/1}
+#one{font-size:min(20vh,13vw);color:#fff}
+.l{display:block;font-size:min(27vh,17vw);line-height:.74;text-align:center;background:linear-gradient(#fff 40%,#8f959b 84%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .1em .14em;margin:-.1em 0;filter:drop-shadow(0 -.05em .08em #0009);opacity:0}
+</style><div id="z"><div id="one"></div><div id="s"><span class="l">fold it</span><span class="l">rest it</span><span class="l">bake it</span></div></div>
+<script>
+const o=document.getElementById("one"),L=[...document.querySelectorAll(".l")],z=document.getElementById("z"),W=["you","only","need","three","moves"],
+still=matchMedia("(prefers-reduced-motion:reduce)").matches,w=ms=>new Promise(r=>setTimeout(r,ms));
+if(still)L.forEach(l=>l.style.opacity=1);else(async()=>{for(;;){
+z.animate([{transform:"scale(1)"},{transform:"scale(1.09)"}],{duration:4600,fill:"forwards"});
+for(const x of W){o.textContent=x;await w(230)}o.textContent="";
+const A=[];for(const l of L){A.push(l.animate([{transform:"translateY(70vh)",opacity:0},{opacity:1,offset:.12},{transform:"none",opacity:1}],{duration:1500,easing:"cubic-bezier(.08,.85,.25,1)",fill:"forwards"}));await w(330)}
+await w(2300);A.forEach(a=>a.cancel())}})()
+</script>

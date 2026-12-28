@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;display:grid;place-items:center;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f7f6f2 radial-gradient(circle,#dcd9d0 1.1px,transparent 1.4px) 0 0/16px 16px}
+#p{background:#fff;border:.6vw solid #111;border-radius:3.6vw;padding:3vw 5vw;font-weight:700;font-size:8.2vw;letter-spacing:-.015em;white-space:nowrap;box-shadow:0 3vw 6vw #0002;opacity:0}
+b{font-weight:inherit;color:#8a857c}.s{color:#111}.k.s{color:#dd7a52}
+</style><div id="p"></div><script>
+const p=document.getElementById("p"),w=ms=>new Promise(r=>setTimeout(r,ms)),
+L=[["Every","word","*waits"],["then","*lights","up"],["when","you","*say it"]];
+const put=l=>{p.replaceChildren();l.forEach((x,i)=>{const b=document.createElement("b"),k=x[0]=="*";b.textContent=k?x.slice(1):x;if(k)b.className="k";p.append(b,i<l.length-1?" ":"")});return[...p.children]};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){put(L[1]).slice(0,2).forEach(b=>b.classList.add("s"));p.style.opacity=1}else(async()=>{for(;;)for(const l of L){
+const B=put(l);B[0].classList.add("s");p.animate([{opacity:0,transform:"scale(.97)"},{opacity:1,transform:"none"}],{duration:100,fill:"forwards"});
+for(const b of B){b.classList.add("s");await w(340)}await w(260);await p.animate([{opacity:1},{opacity:0,transform:"scale(.97)"}],{duration:100,fill:"forwards"}).finished}})()
+</script>

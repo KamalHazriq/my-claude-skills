@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#0d5c4c;font-family:"Segoe UI",Arial,sans-serif}
+#g{position:absolute;left:50%;top:9vh;width:42vh;height:82vh;margin-left:4vw;background:#fbf8ef;border-radius:2vh;box-shadow:0 2vh 5vh #0005;box-sizing:border-box;padding:7vh 4.4vh}
+#g i{display:block;height:3vh;margin-bottom:5.1vh;border-radius:2vh;background:#cfc9b8}#g i.q{background:#e8562a}#g i.k{background:#16966f}
+svg{position:absolute;left:5vw;top:16vh;height:68vh;overflow:visible}
+</style><div id="g"><i style="width:62%"></i><i style="width:100%"></i><i style="width:48%"></i><i style="width:92%"></i><i style="width:74%"></i><i style="width:58%"></i></div>
+<svg viewBox="0 0 130 130"><path d="M20 26h90l-12 88a10 10 0 0 1-10 9H42a10 10 0 0 1-10-9z" fill="#cfeee6"/><path d="M24 48h82l-9 64a10 10 0 0 1-10 8H43a10 10 0 0 1-10-8z" fill="#5fc4d6"/>
+<g id="f"><path d="M88 84l20-14v28z" fill="#ff8b2b"/><ellipse cx="68" cy="84" rx="25" ry="16" fill="#ff9f3f"/><path d="M62 70q10-12 22-2z" fill="#ff8b2b"/><circle cx="54" cy="81" r="6" fill="#fff"/><circle id="u" cx="52" cy="81" r="3" fill="#22160c"/></g>
+<rect x="16" y="20" width="98" height="8" rx="4" fill="#e9fbf6"/></svg><script>
+const L=[...document.querySelectorAll("#g i")],f=document.getElementById("f"),u=document.getElementById("u"),w=ms=>new Promise(r=>setTimeout(r,ms)),X=[1,2,4],
+swim=(y,r)=>f.setAttribute("transform",`translate(136 ${y}) scale(-1 1) rotate(${r} 68 84)`);swim(0,0);
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)X.forEach(i=>L[i].classList.add("q"));else{
+setInterval(()=>{const t=performance.now()/420;swim(4*Math.sin(t),3*Math.cos(t))},33);
+(async()=>{for(;;){for(let i=0;i<6;i++){u.setAttribute("cy",78.6+i);if(X.includes(i))L[i].className="q";await w(290)}await w(500);
+for(const i of X){L[i].className="k";await w(260)}await w(1300);L.forEach(l=>l.className="");await w(420)}})()}
+</script>

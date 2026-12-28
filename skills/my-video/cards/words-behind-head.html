@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#c7502e;font-family:Impact,"Arial Narrow",sans-serif}
+.z{position:absolute;inset:0;animation:z 4.4s infinite linear;transform-origin:50% 70%}
+.w{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#e8734a,#b3401f 75%)}
+.r{position:absolute;left:0;right:0;text-align:center;color:#fff;font-size:min(48vh,31vw);line-height:.86;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
+.r1{top:5vh;animation:l 4.4s infinite cubic-bezier(.1,.75,.15,1)}.r2{top:43vh;animation:r 4.4s infinite cubic-bezier(.1,.75,.15,1)}
+svg{position:absolute;left:50%;bottom:-3vh;height:74vh;transform:translateX(-50%)}
+@keyframes l{0%{transform:translateX(-60vw);opacity:0}5%{opacity:1}22%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes r{0%{transform:translateX(60vw);opacity:0}5%{opacity:1}22%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes z{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><div class="z"><div class="w"></div><div class="r r1">Fresh</div><div class="r r2">Bread</div>
+<svg viewBox="0 0 200 210"><path fill="#1f2c3f" d="M6 212c0-50 36-76 94-76s94 26 94 76z"/><path fill="#e9b08c" d="M82 108h36v34q-18 16-36 0z"/><path fill="#f3c29f" d="M100 26c25 0 40 18 40 45 0 29-18 54-40 54S60 100 60 71c0-27 15-45 40-45z"/><path fill="#2a1a14" d="M58 74c-6-40 16-60 44-60s46 18 40 58c-5-18-14-27-26-29-20 4-38 2-46-1-6 6-10 16-12 32z"/></svg></div>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+body{margin:0;height:100vh;overflow:hidden;background:#20302b;display:grid;place-items:center;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.p{position:relative;height:100vh;width:min(100vw,96vh);background:radial-gradient(circle at 50% 75%,#3f5f54,#1a2723 75%);overflow:hidden}
+h1{position:absolute;top:3vh;left:0;right:0;margin:0;text-align:center;color:#fff;font-size:6.4vh;font-weight:650;letter-spacing:-.02em}
+ol{position:absolute;top:13vh;left:7vh;right:2vh;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,7.4vh);color:#fff;font-size:5.2vh}
+li b{font-weight:400;opacity:.65;margin-right:1.6vh}li span{opacity:0}li.on span{opacity:1}li.live span{color:#eea963}
+svg{position:absolute;left:50%;bottom:-4vh;height:62vh;transform:translateX(-50%)}
+.c{position:absolute;left:50%;bottom:5vh;width:58vh;height:29vh;margin-left:-29vh;border-radius:2.4vh;display:grid;place-items:center;font-weight:800;font-size:11vh;letter-spacing:-.05em;box-shadow:0 1vh 3vh #0007}
+</style><div class="p"><h1>Six things I bake with</h1><ol id="l"></ol>
+<svg viewBox="0 0 200 210"><path fill="#d9d2c4" d="M6 212c0-50 36-76 94-76s94 26 94 76z"/><path fill="#a8714f" d="M82 108h36v34q-18 16-36 0z"/><path fill="#b9805c" d="M100 26c25 0 40 18 40 45 0 29-18 54-40 54S60 100 60 71c0-27 15-45 40-45z"/><path fill="#15110f" d="M56 80c-8-44 14-68 46-68s52 22 42 68c-4-22-12-32-24-36-22 6-40 4-50 0-8 8-12 18-14 36z"/></svg>
+<div class="c" id="c"></div></div>
+<script>
+const D=[["Scale","240 g","#f4f1ea","#111"],["Timer","25:00","#121212","#ffd34d"],["Whisk","whisk","#2347d8","#fff"],["Stone","stone.","#c9b8a0","#3a2a1a"],["Brush","brush","#e2543b","#fff"],["Rack","cool it","#0f6b4f","#d8ffe9"]],
+l=document.getElementById("l"),c=document.getElementById("c");l.innerHTML=D.map((d,i)=>`<li><b>${i+1}</b><span>${d[0]}</span></li>`).join("");
+const K=[...l.children],still=matchMedia("(prefers-reduced-motion:reduce)").matches;let i=0;
+function go(n){K.forEach((k,j)=>{k.className=j<=n?"on":"";if(j==n)k.className="on live"});const d=D[n];c.textContent=d[1];c.style.background=d[2];c.style.color=d[3];
+if(!still)c.animate([{transform:"translateY(9vh)",opacity:0},{opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:410,easing:"cubic-bezier(.33,1,.68,1)"})}
+go(still?5:0);if(!still)setInterval(()=>go(i=(i+1)%6),950)
+</script>
