@@ -40,7 +40,7 @@ Which one to use first is in the card `which-video-tool`.
 | `video-motion-craft` | Remotion motion graphics, and FFmpeg editing | [vibegameengine/video-motion-craft](https://github.com/vibegameengine/video-motion-craft), MIT |
 | `product-launch-video` | Short launch videos in Remotion | [EveryInc/product-launch-video](https://github.com/EveryInc/product-launch-video), MIT |
 | `watch` | Watches a video and answers questions | [bradautomates/claude-video](https://github.com/bradautomates/claude-video), MIT |
-| `vietnam-vlog-style`, `penang-vlog-style` | The user's own two vlog styles | Made for the user. The public copy has the method and code. The friends' photos and original trip files are on the PC only |
+| `vietnam-vlog-style`, `penang-vlog-style` | The user's own two vlog styles | Made for the user. The public copy has the method and code. The friends' photos and original trip files are on the PC and in the user's private repo `my-vlog-skills` |
 
 ## Remotion, video from code
 

@@ -224,7 +224,7 @@ Each shelf's `SKILL.md` lists its cards with when to use them. It is made by the
 - **Never replace the user's original video or file.**
 - **Do not share their name or email** with outside sites or services.
 - **Old chats on the PC hold private things**, such as keys, money and names. When you learn from them, take the way of working and leave the details.
-- **The full vlog skills on the PC never go in this repo.** Their `examples/`, `vietnam-original/` and `penang-original/` folders show the user's friends. Only the clean copies in `more-skills/` are public.
+- **The full vlog skills on the PC never go in this repo.** Their `examples/`, `vietnam-original/` and `penang-original/` folders show the user's friends. Only the clean copies in `more-skills/` are public. The full ones are backed up in the user's private repo `KamalHazriq/my-vlog-skills`, which must stay private. On the PC it is in `~/Documents/CODING/my-vlog-skills`. When one of them changes, save it there too. Its README says how.
 - **This repo is public.** The user made it so. Anyone can read what you push, so never commit keys, passwords, email addresses, chat logs, personal files or somebody else's full text. If the user sends private work documents, ask before putting a card from them here.
 - **Commit with GitHub's no-reply address**, not the user's real email. The clone on the PC is already set up for that. In a new clone, set `git config user.email` first.
 - **Say what was not tested.** Do not report something as working when nobody ran it.

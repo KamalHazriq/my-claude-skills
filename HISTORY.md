@@ -111,7 +111,7 @@ The user asked to look at other chat sessions, and to save the skills they used 
 
 - The user asked why the 71 other skills were only listed, and wanted them included so that they are easy to use.
 - Every licence was checked. 54 skills, and one helper folder, are copied to `more-skills/` with their licences (MIT or Apache 2.0). Remotion's 14 skills and `disk-cleanup` have no licence that allows a copy, so `tools/get-all-skills.sh` fetches them at the checked version.
-- The two vlog styles were cleaned for the public repo: no photos, friends, original trip files or song lists. Two Penang files made only to cover one person in that film were taken out, with the lines that used them. The full versions stay on the PC.
+- The two vlog styles were cleaned for the public repo: no photos, friends, original trip files or song lists. Two Penang files made only to cover one person in that film were taken out, with the lines that used them. The full versions stay on the PC. On 28 December 2026 they were also backed up to the user's new private repo `my-vlog-skills`, all 93 files.
 - The gallery now lists all 71 in plain words. Search finds them, and a click copies the command.
 
 ## Every message from the user
@@ -157,3 +157,7 @@ Word for word, in order. Tracking codes at the end of links are left out.
 15. > is all my skills inserted?
 
 16. (quoting the lines about the 69 linked skills and the two vlog styles) > why not include this? so that easy for me to use
+
+17. > Back up vlog skills
+
+18. (about the new private repo) > It has only a README. Please add it to this session with add_repo, and go on with what I asked. It's new, so push to its default branch, with no pull request.
