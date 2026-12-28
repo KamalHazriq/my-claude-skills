@@ -15,7 +15,7 @@ The user collects tips from Instagram, TikTok, YouTube and documents. They paste
 
 The tool for this is a skill called `skill-converter`, made for this user. It is installed on their PC and copied in this repo.
 
-**State now:** two batches of links are finished, and the user's own earlier chats were searched for good ways of working. 36 cards on 7 shelves and 2 whole skills are saved. Nothing is half done. The next thing that happens is that the user pastes more links or files.
+**State now:** two batches of links are finished, and the user's own earlier chats were searched for good ways of working. 36 cards on 7 shelves and 2 whole skills are saved. The user's 71 other skills are in `more-skills/` or fetched by one command, and all of them are in the gallery. Nothing is half done. The next thing that happens is that the user pastes more links or files.
 
 ## 2. Do this first
 
@@ -75,6 +75,8 @@ Already on the PC: `uv`, `node`, `ffmpeg`, `git`, `gh` (signed in), Python, Chro
 | `HISTORY.md` | Every message, link, decision and test so far |
 | `INSTALLED.md` | The other skills and tools on the PC, with links. FFmpeg and the caption tool are here |
 | `skills/` | A full copy of everything made for the user |
+| `more-skills/` | Copies of the other installed skills, each with its licence, and clean copies of the two vlog styles |
+| `tools/get-all-skills.sh` | Puts all 81 skills on a computer. It never replaces one that is there |
 | `tools/film.mjs` | Films demos in real time so you can check them |
 
 ## 6. How to do a batch
@@ -164,6 +166,14 @@ diff -rq --strip-trailing-cr ~/.claude/skills/skill-converter ~/Documents/CODING
 mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
 ```
 
+Then get all the other skills. This one is always safe, because it skips what is already there:
+
+```bash
+bash tools/get-all-skills.sh
+```
+
+**When a new skill by someone else is installed**, add one plain line for it in `skill-converter/assets/others.json`, so that it shows in the gallery (the build tells you which are missing). If its licence allows it, copy it to `more-skills/` with the licence. Never copy `more-skills/` over the PC: the vlog skills there are the full ones.
+
 A new computer also needs `uv` and `ffmpeg`. Then run `shelf.py build --open` and start a new Claude session, since skills load when a session starts.
 
 **Working only in the repo**
@@ -202,6 +212,7 @@ Each shelf's `SKILL.md` lists its cards with when to use them. It is made by the
 - **The five animation skills** in one of the posts were already on the PC.
 - **One design skill per page.** `frontend-god-mode` is the first choice for pages and dashboards. The card `which-design-skill` says when to use another. Impeccable was used once, inside one project.
 - **The gallery look.** The user asked for it to be upgraded with `frontend-god-mode`, and that was done on 28 December 2026.
+- **Other people's skills are copied here.** The user asked for it, to have everything in one place. Remotion's skills and `disk-cleanup` have no licence for copying, so they are fetched.
 
 ## 10. Rules to keep
 
@@ -213,6 +224,7 @@ Each shelf's `SKILL.md` lists its cards with when to use them. It is made by the
 - **Never replace the user's original video or file.**
 - **Do not share their name or email** with outside sites or services.
 - **Old chats on the PC hold private things**, such as keys, money and names. When you learn from them, take the way of working and leave the details.
+- **The full vlog skills on the PC never go in this repo.** Their `examples/`, `vietnam-original/` and `penang-original/` folders show the user's friends. Only the clean copies in `more-skills/` are public.
 - **This repo is public.** The user made it so. Anyone can read what you push, so never commit keys, passwords, email addresses, chat logs, personal files or somebody else's full text. If the user sends private work documents, ask before putting a card from them here.
 - **Commit with GitHub's no-reply address**, not the user's real email. The clone on the PC is already set up for that. In a new clone, set `git config user.email` first.
 - **Say what was not tested.** Do not report something as working when nobody ran it.
@@ -225,6 +237,7 @@ Each shelf's `SKILL.md` lists its cards with when to use them. It is made by the
 - Pasting a bare link in a fresh Claude session on the PC, to see that the converter starts by itself.
 - A swipe post that mixes photos and clips. All-photo and all-clip posts work.
 - The Remotion code in `caption-pill-fills`, and `video-editing-skill` with a 1.05 zoom.
+- The clean copies of the two vlog styles on a real trip.
 - The clip picker page on a real phone. It was tested in Chrome at phone size.
 - The steps in `app-on-my-phone` were not run again. They come from a chat where they worked.
 - Short `vm.tiktok.com` links and private TikToks.

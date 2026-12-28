@@ -2,9 +2,7 @@
 
 Skills and tools that were there before this work, checked on 28 December 2026. Use them, and name them in a card with `builds_with`.
 
-They are **listed here and not copied**. Other people made most of them and keep them up to date, and the user's own vlog skills hold private trip material. On this PC they stay installed whichever AI account is used. For a new computer, get them from the links.
-
-Two skills made by others are copied in this repo, because the user sent them to be saved: `frontend-god-mode` (MIT, licence included) and the ideas behind `sound-designer`.
+**Copies are in [more-skills/](more-skills)**, because the user wanted everything in one place. Only two sources have no licence that allows a copy: Remotion's 14 skills and `disk-cleanup`. `tools/get-all-skills.sh` gets those from their makers. On this PC all of them stay installed whichever AI account is used.
 
 ## What the user has really used
 
@@ -42,7 +40,7 @@ Which one to use first is in the card `which-video-tool`.
 | `video-motion-craft` | Remotion motion graphics, and FFmpeg editing | [vibegameengine/video-motion-craft](https://github.com/vibegameengine/video-motion-craft), MIT |
 | `product-launch-video` | Short launch videos in Remotion | [EveryInc/product-launch-video](https://github.com/EveryInc/product-launch-video), MIT |
 | `watch` | Watches a video and answers questions | [bradautomates/claude-video](https://github.com/bradautomates/claude-video), MIT |
-| `vietnam-vlog-style`, `penang-vlog-style` | The user's own two vlog styles | Made for the user. On the PC only |
+| `vietnam-vlog-style`, `penang-vlog-style` | The user's own two vlog styles | Made for the user. The public copy has the method and code. The friends' photos and original trip files are on the PC only |
 
 ## Remotion, video from code
 

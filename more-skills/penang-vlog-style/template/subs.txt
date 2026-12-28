@@ -1,0 +1,1 @@
+# clip|start|end|text|x,y (optional place, 0 to 1)   seconds inside the clip, from where the voice starts in the sound. A line with [?] stays hidden.

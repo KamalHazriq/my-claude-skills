@@ -1,0 +1,4 @@
+All CC0 (free to use, no credit needed), downloaded 24 Dec 2026:
+- slam_03, explosion, hit_02: "100 CC0 SFX", https://opengameart.org/content/100-cc0-sfx and https://opengameart.org/content/100-cc0-sfx-2
+- swish-3, swish-9: Swishes Sound Pack by artisticdude, https://opengameart.org/content/swishes-sound-pack
+The camera shutter is made in mix.py.

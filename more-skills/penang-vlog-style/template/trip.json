@@ -1,0 +1,14 @@
+{
+ "name": "my_trip",
+ "media": "..",
+ "music": {"0": ["song1", 0.0]},
+ "log_clips": [],
+ "silent_clips": [],
+ "noisy_clips": [],
+ "colour": {},
+ "lift": {},
+ "crop": {},
+ "crop_4x3": {},
+ "levels": {},
+ "collage": []
+}

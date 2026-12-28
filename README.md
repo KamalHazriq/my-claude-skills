@@ -1,6 +1,6 @@
 # My Claude skills
 
-Tips I saved from Instagram, TikTok, YouTube and documents, turned into skills an AI can use. 36 cards on 7 shelves, plus two whole skills: one for sound effects and one for page design.
+Tips I saved from Instagram, TikTok, YouTube and documents, turned into skills an AI can use. 36 cards on 7 shelves, plus two whole skills: one for sound effects and one for page design. My 71 other skills are here too.
 
 ## Continue with another AI
 
@@ -16,6 +16,16 @@ When you are ready, tell me in two or three short lines what is saved and what h
 
 Any AI can read this repo. To save new skills back to it, the AI needs my GitHub sign-in. That is already set up on my PC.
 
+## Put every skill on a new computer
+
+Download this repo, open Git Bash in its folder, and run:
+
+```bash
+bash tools/get-all-skills.sh
+```
+
+It never replaces a skill that is already there.
+
 ## See the gallery
 
 Download [skills/my-skill-gallery.html](skills/my-skill-gallery.html) and open it in a browser. On the PC it is also in `.claude\skills` in my user folder.
@@ -27,7 +37,8 @@ Download [skills/my-skill-gallery.html](skills/my-skill-gallery.html) and open i
 | [HANDOVER.md](HANDOVER.md) | Everything the next AI needs |
 | [HISTORY.md](HISTORY.md) | Every link, decision and test so far |
 | [INSTALLED.md](INSTALLED.md) | The other tools on my PC, such as FFmpeg and captions |
+| [more-skills/](more-skills) | All my other skills, with the licence of each maker |
 | [skills/](skills) | The saved skills and the converter |
-| [tools/](tools) | A small script for checking demos |
+| [tools/](tools) | A script that puts every skill on a computer, and one for checking demos |
 
 The skill `frontend-god-mode` is by [Shawn Chee](https://github.com/Shawnchee/frontend-god-mode), MIT.

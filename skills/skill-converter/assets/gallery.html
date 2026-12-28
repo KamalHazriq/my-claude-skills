@@ -54,6 +54,13 @@ header p{margin:4px 0 0;color:var(--soft)}
 .tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .none{grid-column:1/-1;margin:0;color:var(--soft);font-size:17px}
 
+#more>p{margin:0 0 4px;color:var(--soft);max-width:65ch}
+.set h3{margin:26px 0 6px;font-size:17.5px;font-weight:700}
+.set div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 24px}
+.tool{display:flex;flex-direction:column;width:100%;min-height:62px;padding:9px 0 10px;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.tool b{display:block;font-weight:650;overflow-wrap:anywhere}.tool span{color:var(--soft);font-size:15px;line-height:1.4}
+.tool:hover b{text-decoration:underline;text-underline-offset:3px}
+
 dialog{width:min(1120px,calc(100vw - 32px));height:min(780px,calc(100dvh - 32px));padding:0;border:0;border-radius:14px;background:var(--card);color:var(--ink);overflow:hidden}
 dialog::backdrop{background:rgb(8 14 11/.66)}
 .open{display:grid;grid-template-columns:1.1fr 1fr;height:100%}.open .view{aspect-ratio:auto;height:100%}
@@ -78,11 +85,12 @@ dialog::backdrop{background:rgb(8 14 11/.66)}
   <div class="desk"><nav class="case" id="case" aria-label="Bookcase"></nav><section class="stage" id="stage" aria-label="Picked technique" aria-live="polite"></section></div>
   <div class="all"><h2 id="head"></h2><button class="alt" id="clear" hidden>Show all</button></div>
   <main class="grid" id="grid"></main>
+  <section id="more" aria-labelledby="morehead"><div class="all"><h2 id="morehead"></h2></div><p>These are installed too. Click one to copy its command, paste it in Claude, then say what you want.</p><div id="sets"></div></section>
   <p id="told" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 </div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
-const LABELS=__LABELS__,CARDS=__CARDS__;
+const LABELS=__LABELS__,CARDS=__CARDS__,OTHERS=__OTHERS__;
 const INKS={"my-motion":["#f4502f","#1b0703"],"my-ui":["#2355e8","#fff"],"my-video":["#f7b118","#1c1300"],"my-claude":["#0b7f5f","#fff"],"my-dashboard":["#22b4d1","#00191f"],"my-code":["#56657a","#fff"],"my-computer":["#93592a","#fff"],own:["#bd2f78","#fff"]};
 const MORE=[["#7a3fb0","#fff"],["#9dbb12","#141a00"],["#a8323a","#fff"],["#3d6f80","#fff"]];
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
@@ -143,12 +151,18 @@ function grid(){
   eye.disconnect();
   const hit=CARDS.map((c,i)=>i).filter(i=>fits(CARDS[i])),top=i=>word&&CARDS[i].title.toLowerCase().includes(word)?1:0;
   hit.sort((a,b)=>top(b)-top(a));
+  const more=tools();
   $("#head").textContent=word?`${hit.length} found${only?" in "+label(only):""}`:only?`${label(only)}, ${hit.length}`:`All ${CARDS.length}, newest first`;
   $("#clear").hidden=!only&&!word;
   $("#grid").innerHTML=hit.map(i=>{const c=CARDS[i];return`<button class="tile" data-open="${i}" style="${paint(kind(c))}">${face(c,i)}<h3>${esc(c.title)}</h3><p>${esc(c.use_when)}</p></button>`}).join("")
-    ||`<p class="none">${CARDS.length?"Nothing matches. Try a shorter word, or show all.":"Nothing saved yet. Paste a video link or a document in the chat, and it lands here."}</p>`;
+    ||`<p class="none">${CARDS.length?more?"No saved technique matches, but see the skills below.":"Nothing matches. Try a shorter word, or show all.":"Nothing saved yet. Paste a video link or a document in the chat, and it lands here."}</p>`;
   $$("#grid .view[data-i]").forEach(v=>eye.observe(v));
   if(hit.length&&(word||!hit.includes(cur)))show(hit[0]);mark()}
+
+function tools(){
+  const sets=only?[]:OTHERS.map(([g,L])=>[g,Object.entries(L).filter(([n,w])=>!word||(g+n+w).toLowerCase().includes(word))]).filter(s=>s[1].length),n=sets.reduce((a,s)=>a+s[1].length,0);
+  $("#more").hidden=!n;$("#morehead").textContent=word?`${n} more ${n==1?"skill":"skills"} found`:`${n} more skills`;
+  $("#sets").innerHTML=sets.map(([g,L])=>`<div class="set"><h3>${esc(g)}</h3><div>${L.map(([n,w])=>`<button class="tool" data-tool="${esc(n)}"><b>${esc(n)}</b><span>${esc(w)}</span></button>`).join("")}</div></div>`).join("");return n}
 
 function open(i){
   const c=CARDS[i],d=$("#dlg"),u=link(c.source);
@@ -157,11 +171,11 @@ function open(i){
   if(c.demo)d.querySelector(".view").append(frame(c));
   d.querySelector(".x").onclick=()=>d.close();d.showModal()}
 
-async function copy(b){const c=CARDS[b.dataset.copy],t=c.own?`/${c.id} `:`Use "${c.title}" from my ${c.shelf} skill on `;
+async function copy(b){const n=b.dataset.tool,c=CARDS[b.dataset.copy],t=n?`/${n} `:c.own?`/${c.id} `:`Use "${c.title}" from my ${c.shelf} skill on `,s=n?b.lastChild:b,was=s.textContent;if(was=="Copied")return;
   try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;b.after(a);a.select();document.execCommand("copy");a.remove()}
-  b.textContent="Copied";$("#told").textContent="Prompt copied";setTimeout(()=>{b.textContent="Copy prompt";$("#told").textContent=""},1600)}
+  s.textContent="Copied";$("#told").textContent="Prompt copied";setTimeout(()=>{s.textContent=was;$("#told").textContent=""},1600)}
 
-document.addEventListener("click",e=>{const q=a=>e.target.closest(`[data-${a}]`),o=q("open"),t=q("only"),k=q("book"),p=q("copy");
+document.addEventListener("click",e=>{const q=a=>e.target.closest(`[data-${a}]`),o=q("open"),t=q("only"),k=q("book"),p=q("copy")||q("tool");
   if(k)show(+k.dataset.book);else if(p)copy(p);else if(o)open(+o.dataset.open);
   else if(t){only=only==t.dataset.only?"":t.dataset.only;grid()}
   if(e.target.id=="dlg")e.target.close()});

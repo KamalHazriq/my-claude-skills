@@ -152,6 +152,20 @@ def write_index(root, name, shelf, items):
     (root / name / "SKILL.md").write_text(text, encoding="utf-8")
 
 
+def others(root, found, everything):
+    """Installed skills made elsewhere, in plain words. One that is not in others.json yet shows its own description."""
+    groups = json.loads((HERE / "assets" / "others.json").read_text(encoding="utf-8"))
+    known = {n for _, skills in groups for n in skills} | {c["shelf"] for c in everything} | set(found) | {"skill-converter"}
+    new = {}
+    for f in sorted(root.glob("*/SKILL.md")):
+        if f.parent.name not in known:
+            new[f.parent.name] = front(f.read_text(encoding="utf-8", errors="replace"))[0].get("description", "")[:90]
+    if new:
+        print("NOT IN others.json, please add in plain words: " + ", ".join(new))
+        groups.append(["New", new])
+    return groups
+
+
 def gallery(root, found, everything):
     data = [{"id": c["id"], "shelf": c["shelf"], "own": c.get("own", False), "body": c["body"], "demo": c["demo"],
              **{k: c["meta"].get(k, "") for k in ("title", "use_when", "source", "author", "added", "builds_with")}}
@@ -162,7 +176,7 @@ def gallery(root, found, everything):
     blob = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "assets" / "gallery.html").read_text(encoding="utf-8")
     font = base64.b64encode((HERE / "assets" / "archivo.woff2").read_bytes()).decode()
-    page = page.replace("__FONT__", font).replace("__LABELS__", blob(labels)).replace("__CARDS__", blob(data))
+    page = page.replace("__FONT__", font).replace("__LABELS__", blob(labels)).replace("__CARDS__", blob(data)).replace("__OTHERS__", blob(others(root, found, everything)))
     root.mkdir(parents=True, exist_ok=True)
     out = root / "my-skill-gallery.html"   # beside the shelves, because this skill's own folder may be replaced on update
     out.write_text(page, encoding="utf-8")

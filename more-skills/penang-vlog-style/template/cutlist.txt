@@ -1,0 +1,13 @@
+# scene | clip | in | out | reason and tags | text on screen
+# clip = file name without the ending, or the 4 digit DJI number. Photos start with P: (P:IMG_1234 or P0133), in=0, out=seconds shown
+# TAGS  [T] talking: music drops   [N] keep natural sound   [WHIP] whip cut, only when arriving at a new place   [PUNCH] zooms on the beat (games only)
+#       [MONO] black and white (first title only)   [ZOOM:from,to,x,y] slow zoom   [BW:4] freeze in black and white at the end (collage only)
+# TEXT  HOOK: words with the second each is said   PAGE: BIG / small line   HIT: BIG / small line   EDGE: NAME / time   (@F = starts on the freeze)
+# Example (remove the # to use):
+#@0 Opening
+#IMG_0001|0.0|3.3|Best spoken line of the trip [T]|HOOK: first 0.44, second 0.68
+#IMG_0002|5.0|7.9|Full page title in black and white [MONO]|PAGE: PLACE / short line
+#@1 Day 1
+#IMG_0003|1.0|5.0|Arriving [WHIP] [N]|EDGE: DAY 1 / 1 JAN
+#@2 Ending
+#COLL|0|5.6|Photo collage, then black and white with the title [BW:4.0]|PAGE@F: PLACE / 1-3 Jan 2027

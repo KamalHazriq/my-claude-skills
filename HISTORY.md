@@ -107,6 +107,13 @@ The user asked to look at other chat sessions, and to save the skills they used 
 - New: a bookcase with shelf names on the boards, the picked technique playing beside it, search with title matches first, and arrow keys. The choices are in `skills/skill-converter/DESIGN.md`.
 - Checked at 320, 390, 820, 1024, 1280, 1440 and 1920 pixels wide, in light and dark. No sideways scrolling, no title cut off, no script errors. Search, filter, no results, show all, copy box and recipe window work.
 
+## All other skills added too
+
+- The user asked why the 71 other skills were only listed, and wanted them included so that they are easy to use.
+- Every licence was checked. 54 skills, and one helper folder, are copied to `more-skills/` with their licences (MIT or Apache 2.0). Remotion's 14 skills and `disk-cleanup` have no licence that allows a copy, so `tools/get-all-skills.sh` fetches them at the checked version.
+- The two vlog styles were cleaned for the public repo: no photos, friends, original trip files or song lists. Two Penang files made only to cover one person in that film were taken out, with the lines that used them. The full versions stay on the PC.
+- The gallery now lists all 71 in plain words. Search finds them, and a click copies the command.
+
 ## Every message from the user
 
 Word for word, in order. Tracking codes at the end of links are left out.
@@ -146,3 +153,7 @@ Word for word, in order. Tracking codes at the end of links are left out.
 13. > https://github.com/Shawnchee/frontend-god-mode this skill?
 
 14. > upgrade the ui with the frontend god mode skill too
+
+15. > is all my skills inserted?
+
+16. (quoting the lines about the 69 linked skills and the two vlog styles) > why not include this? so that easy for me to use
