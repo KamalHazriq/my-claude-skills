@@ -28,7 +28,9 @@ It never replaces a skill that is already there.
 
 ## See the gallery
 
-Download [skills/my-skill-gallery.html](skills/my-skill-gallery.html) and open it in a browser. On the PC it is also in `.claude\skills` in my user folder.
+**Online: https://kamalhazriq.github.io/my-claude-skills/**
+
+It also works without internet: download [skills/my-skill-gallery.html](skills/my-skill-gallery.html) and open it in a browser. On the PC it is also in `.claude\skills` in my user folder.
 
 ## What is in here
 

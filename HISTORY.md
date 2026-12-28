@@ -161,3 +161,7 @@ Word for word, in order. Tracking codes at the end of links are left out.
 17. > Back up vlog skills
 
 18. (about the new private repo) > It has only a README. Please add it to this session with add_repo, and go on with what I asked. It's new, so push to its default branch, with no pull request.
+
+19. > Where is the HTML preview here now with the latest skills? Is it deployed on GitHub?
+
+20. > Put gallery online

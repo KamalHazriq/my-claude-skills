@@ -60,7 +60,7 @@ The installed skills belong to the Windows user, not to a Claude account. Changi
 | Whole skills | `~/.claude/skills/sound-designer/` and `frontend-god-mode/` |
 | Clip picker tool | `~/.claude/skills/my-video/tools/clip_picker.py` |
 | Design notes for the gallery page | `~/.claude/skills/skill-converter/DESIGN.md`. Read it before changing the look |
-| The gallery | `~/.claude/skills/my-skill-gallery.html` |
+| The gallery | `~/.claude/skills/my-skill-gallery.html`. Online at https://kamalhazriq.github.io/my-claude-skills/ |
 | This repo | `~/Documents/CODING/my-claude-skills/` |
 | Mark's original sound prompt | `sources/` inside that folder. On the PC only, because it is his text. It already became `sound-designer` |
 | Downloaded videos | `%TEMP%\skill-converter\`. `grab.py` deletes the ones older than 2 days when it runs |
@@ -77,6 +77,7 @@ Already on the PC: `uv`, `node`, `ffmpeg`, `git`, `gh` (signed in), Python, Chro
 | `skills/` | A full copy of everything made for the user |
 | `more-skills/` | Copies of the other installed skills, each with its licence, and clean copies of the two vlog styles |
 | `tools/get-all-skills.sh` | Puts all 81 skills on a computer. It never replaces one that is there |
+| `index.html`, `.nojekyll` | For the online gallery (GitHub Pages, branch `main`). A push updates it by itself, usually within a few minutes. Do not delete them |
 | `tools/film.mjs` | Films demos in real time so you can check them |
 
 ## 6. How to do a batch
@@ -205,6 +206,7 @@ Each shelf's `SKILL.md` lists its cards with when to use them. It is made by the
 ## 9. Settled, so do not reopen
 
 - **Shelves with cards, not one skill per reel.** The PC already has about 70 skills, and too many make Claude miss the right one.
+- **The gallery is online**, because the user asked for it. It only shows the gallery.
 - **No submit page or platform.** The user asked. The answer was that chat is the place, because an AI has to read the links anyway. Build one only if they ask again.
 - **last30days is not wanted.** The user said no, because they do not make content yet. It is free, if they ask.
 - **reels-edit is not installed.** It needs a Mac. Its best ideas became cards.
