@@ -1,6 +1,8 @@
 ---
 title: End a session, start the next
 use_when: The user says "handover prompt" or "give me all context", the usage limit is close, work moves to another chat, computer or AI, or a day of coding ends
+say: Make a handover, my limit is almost full
+get: Notes saved in the project, and a two line prompt for the next chat
 source: own chats on this computer, July to December 2026
 author: own notes
 added: 2026-12-28

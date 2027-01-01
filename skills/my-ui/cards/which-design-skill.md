@@ -1,6 +1,8 @@
 ---
 title: Which design skill to use
 use_when: Before designing or polishing a page, app, portfolio or slides, or when the user names a style like liquid glass, minimal or Apple, or sends a design skill
+say: Which design skill should I use for my portfolio?
+get: One design skill to stay with, so the styles do not fight
 source: https://github.com/Shawnchee/frontend-god-mode
 author: "own notes, and Shawn Chee (MIT)"
 added: 2026-12-28

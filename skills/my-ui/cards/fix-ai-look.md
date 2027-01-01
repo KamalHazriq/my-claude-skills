@@ -1,6 +1,8 @@
 ---
 title: Fix a screen that looks AI-made
 use_when: A page, app or landing page looks generic, purple, glowing or like every other AI site, or before showing any new screen
+say: This page looks AI made. Fix it
+get: Less glow, fewer boxes and one clear idea
 source: https://github.com/heydamir/unslop
 author: "Damir Sokolovsky (@heydamir), CC BY 4.0, with checks from Impeccable. Found through @agenticbypunit"
 added: 2026-12-27

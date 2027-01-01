@@ -1,0 +1,8 @@
+<!-- uses: three -->
+<script>const{mesh,loop}=stage({bg:'#12424a',cam:[0,0,9],at:[0,0,0],bounce:'#2a7d86'});
+const star=new T.Shape();for(let i=0;i<10;i++){const r=i%2?.42:.95,a=i*Math.PI/5+Math.PI/2;star[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
+const spring=new T.CatmullRomCurve3([...Array(60)].map((_,i)=>new T.Vector3(Math.cos(i*.42)*.6,(i-30)*.03,Math.sin(i*.42)*.6)));
+const vase=new T.LatheGeometry([[0,-.95],[.45,-.95],[.72,-.35],[.5,.25],[.26,.55],[.46,.95]].map(p=>new T.Vector2(...p)),48),V=new T.MeshStandardMaterial({color:'#f6efe1',side:2,roughness:.5});
+const M=[mesh(new T.TorusKnotGeometry(.6,.2,160,20),'#ff7a59',-2.5,1.15),mesh(new T.IcosahedronGeometry(.95),new T.MeshStandardMaterial({color:'#ffd166',flatShading:true}),0,1.15),mesh(new T.ExtrudeGeometry(star,{depth:.3,bevelSize:.06,bevelThickness:.06}).center(),'#f4f1de',2.5,1.15),
+mesh(vase,V,-2.5,-1.2),mesh(new T.TubeGeometry(spring,240,.11,12),'#7bdcb5',0,-1.2),mesh(new T.CapsuleGeometry(.45,.85,12,32),'#ff9fb2',2.5,-1.2)];
+loop(t=>M.forEach((m,i)=>{m.rotation.y=t*.8+i;m.rotation.x=i==3?.25:Math.sin(t*.7+i)*.4}))</script>

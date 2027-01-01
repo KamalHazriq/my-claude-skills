@@ -1,0 +1,6 @@
+<!-- uses: three -->
+<style>b{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:700 15px system-ui;color:#ffe9d1}</style><b id="w"></b>
+<script>const o={bg:'#150f14',cam:[0,1.2,7.5],at:[0,0,0],dark:1},S=stage(o),{s,c,r,mesh,loop}=S;r.toneMapping=T.ACESFilmicToneMapping;const E=(x,k=1)=>new T.MeshBasicMaterial({color:new T.Color(x).multiplyScalar(k)});
+const R=['#ff5533','#ffb02e','#2fd6b5'].map((x,i)=>mesh(new T.TorusGeometry(1.75-i*.5,.06,12,90),E(x,2.2)));mesh(new T.IcosahedronGeometry(.34),E('#fff1d6',2));
+const e=new T.EffectComposer(r),bl=new T.UnrealBloomPass(new T.Vector2(innerWidth,innerHeight),0,.45,.55);e.addPass(new T.RenderPass(s,c));e.addPass(bl);e.addPass(new T.OutputPass());o.resize=()=>e.setSize(innerWidth,innerHeight);S.draw=()=>e.render();
+loop(t=>{const on=t%4>1.5;bl.strength=on?.55:0;w.textContent=on?'with glow':'plain';R.forEach((m,i)=>m.rotation.set(t*(.5+i*.3),t*(.8-i*.2),0))})</script>

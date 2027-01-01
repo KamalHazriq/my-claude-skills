@@ -1,6 +1,8 @@
 ---
 title: Motion that feels designed
 use_when: Animating several things at once in a page or video, or an animation looks generic, floaty or like a template
+say: These animations look like a template. Fix them
+get: Short, varied movement with a clear order
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/motion-toolkit
 author: "@ryansimmpson, building on motion-kit by Hugh Phan"
 added: 2026-12-27

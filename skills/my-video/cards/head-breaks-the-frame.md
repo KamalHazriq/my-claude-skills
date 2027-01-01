@@ -1,6 +1,8 @@
 ---
 title: Head breaks out of the window
 use_when: A reel needs graphics and a talking person at once, split-screen style, without looking like a plain split
+say: Put graphics on top and me below, with my head over the edge
+get: A split screen where your head rises out of the window
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/black-stage-pop-out
 author: "@ryansimmpson"
 added: 2026-12-27

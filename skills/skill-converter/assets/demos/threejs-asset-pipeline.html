@@ -1,0 +1,4 @@
+<!-- uses: three -->
+<style>p{position:absolute;bottom:5%;width:50%;margin:0;text-align:center;font:700 min(4.4vw,18px) system-ui;color:#3b1f14}</style><p id="a" style="left:0"></p><p id="b" style="left:50%"></p>
+<script>const{s,mesh,loop}=stage({bg:'#f2b9a0',cam:[0,.3,8.6],at:[0,-.25,0]});const k=[[220,40],[44,7]].map(([u,v],i)=>{const g=new T.TorusKnotGeometry(.95,.33,u,v),m=mesh(g,'#fff3e6',i?2:-2,.1);m.castShadow=m.receiveShadow=false;m.add(new T.Mesh(g,new T.MeshBasicMaterial({color:'#a33a1f',wireframe:true,transparent:true,opacity:i?.9:.35})));return m});
+[a,b].forEach((e,i)=>e.textContent=(k[i].geometry.index.count/3).toLocaleString('en')+' triangles');loop(t=>k.forEach(m=>{m.rotation.y=t*.6;m.rotation.x=.3}))</script>

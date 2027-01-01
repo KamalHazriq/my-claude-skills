@@ -1,0 +1,4 @@
+<!-- uses: three -->
+<style>b{position:absolute;left:5%;bottom:6%;padding:6px 12px;border-radius:7px;background:#fff;color:#14302c;font:700 min(4.2vw,17px) system-ui}</style><b id="w"></b>
+<script>const{s,r,loop}=stage({bg:'#0f4a46',cam:[9,9.5,13],at:[0,-.6,0],bounce:'#1c8078'});r.shadowMap.enabled=false;const n=52,m=new T.InstancedMesh(box(.3,.3,.3,.03),new T.MeshStandardMaterial({roughness:.6}),n*n),o=new T.Object3D(),q=new T.Color(),A=new T.Color('#14907f'),B=new T.Color('#ffc15a');s.add(m);
+loop(t=>{for(let i=0;i<n*n;i++){const x=i%n-n/2,z=(i/n|0)-n/2,h=Math.sin(Math.hypot(x,z)*.38-t*2.4);o.position.set(x*.27,h*.7,z*.27);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,q.lerpColors(A,B,h*.5+.5))}m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true;w.textContent=(n*n).toLocaleString('en')+' boxes, drawn in '+(r.info.render.calls||1)+' go'})</script>

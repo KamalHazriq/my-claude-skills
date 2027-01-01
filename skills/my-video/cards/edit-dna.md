@@ -1,6 +1,8 @@
 ---
 title: Edit DNA, your style in one file
 use_when: The user shows a reel they love and wants theirs like it, or keeps repeating the same editing notes, or wants every video to match
+say: Study this reel and save its style for my videos
+get: One file with the cuts, text and sound rules of the style you love
 source: https://www.instagram.com/p/DgXo3X7DfxM/
 author: "@madiyarbegenov"
 added: 2026-12-27

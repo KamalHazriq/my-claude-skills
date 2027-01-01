@@ -1,6 +1,8 @@
 ---
 title: Three-word captions, on time
 use_when: Adding captions to a reel or short that must match the voice exactly, stay readable without sound, and spell names right
+say: Add captions to talk.mp4, three words at a time
+get: Captions that match the voice and never hang on the screen
 source: https://www.instagram.com/p/DegOQG6Tydw/
 author: "@aidendjohnston and @madiyarbegenov"
 added: 2026-12-27

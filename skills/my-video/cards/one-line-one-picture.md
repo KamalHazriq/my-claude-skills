@@ -1,6 +1,8 @@
 ---
 title: One line, one picture (planning a reel)
 use_when: Planning any reel, clip or explainer before editing: choosing the moment, the hook, and what is on screen for each line
+say: Plan a reel from this script, one picture for each line
+get: A plan with what is said and what is shown, line by line
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/long-video-to-reels
 author: "@ryansimmpson"
 added: 2026-12-27

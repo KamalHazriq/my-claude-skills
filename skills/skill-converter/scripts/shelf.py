@@ -34,7 +34,13 @@ STARTERS = {
     "my-claude": ("Claude", "Ways of working with Claude the user saved: prompts, workflows, skills, agents, tools. "
                             "Use whenever planning how to approach a task with Claude, or setting Claude up"),
 }
-NEEDED = ("title", "use_when", "source", "author", "added")
+NEEDED = ("title", "use_when", "say", "get", "source", "author", "added")
+
+# The gallery sorts every skill by the job it does. A card gets its shelf's job, unless it has a `job:` line of its own.
+JOBS = {"video": "Edit a video", "film": "Video from code", "web": "Make a website", "3d": "3D", "app": "Build an app",
+        "claude": "Work with Claude", "pc": "Fix my PC"}
+SHELF_JOB = {"my-video": "video", "my-motion": "web", "my-ui": "web", "my-dashboard": "web", "my-code": "app",
+             "my-claude": "claude", "my-computer": "pc"}
 
 # A card is read by every later session, so a line like these deserves a second look before it is kept.
 RISKY = [
@@ -100,10 +106,15 @@ def converted(root):
         src = re.search(r"^\s+source:\s*[\"']?(\S+?)[\"']?\s*$", text, re.M)
         if when and not (f.parent / "shelf.json").exists():
             who = re.search(r"^\s+author:\s*[\"']?(.+?)[\"']?\s*$", text, re.M)
+            more = {k: v.strip("\"'") for k, v in re.findall(r"^\s+(title|say|get|job):\s*(.+?)\s*$", text, re.M)}
             out.append({"id": f.parent.name, "shelf": f.parent.name, "own": True, "body": body, "path": f, "demo": "",
-                        "meta": {"title": f.parent.name, "use_when": meta.get("description", ""), "added": when[1],
+                        "meta": {"title": f.parent.name, "use_when": meta.get("description", ""), "added": when[1], **more,
                                  "source": src[1] if src else "", "author": who[1] if who else ""}})
     return out
+
+
+def online(demo):
+    return [f"the demo loads something from the internet {''.join(ref)}".rstrip() for ref in re.findall(r"(?:src|href)\s*=\s*[\"']?((?:https?:)?//[^\"'\s>]+)|url\([\"']?((?:https?:)?//[^\"')]+)|@import|from\s+[\"']https?:|fetch\(", demo)]
 
 
 def problems(card):
@@ -115,10 +126,12 @@ def problems(card):
             bad.append(f"{where}.md: `{k}` is missing")
     if len(m.get("use_when", "")) > 200:
         bad.append(f"{where}.md: `use_when` is over 200 characters")
+    for k in ("say", "get"):
+        if len(m.get(k, "")) > 90:
+            bad.append(f"{where}.md: `{k}` is over 90 characters")
     if not re.search(r"^## Recipe", card["body"], re.M):
         bad.append(f"{where}.md: there is no `## Recipe` section")
-    for ref in re.findall(r"(?:src|href)\s*=\s*[\"']?((?:https?:)?//[^\"'\s>]+)|url\([\"']?((?:https?:)?//[^\"')]+)|@import|from\s+[\"']https?:|fetch\(", card["demo"]):
-        bad.append(f"{where}.html: the demo loads something from the internet {''.join(ref)}".rstrip())
+    bad += [f"{where}.html: {x}" for x in online(card["demo"])]
     for pattern, why in RISKY:
         hit = re.search(pattern, card["body"] + card["demo"], re.I)
         if hit:
@@ -153,30 +166,52 @@ def write_index(root, name, shelf, items):
 
 
 def others(root, found, everything):
-    """Installed skills made elsewhere, in plain words. One that is not in others.json yet shows its own description."""
+    """Installed skills made elsewhere, from others.json. One that is not listed yet shows its own description."""
     groups = json.loads((HERE / "assets" / "others.json").read_text(encoding="utf-8"))
-    known = {n for _, skills in groups for n in skills} | {c["shelf"] for c in everything} | set(found) | {"skill-converter"}
+    known = {n for g in groups for n in g["skills"]} | {c["shelf"] for c in everything} | set(found) | {"skill-converter"}
     new = {}
     for f in sorted(root.glob("*/SKILL.md")):
         if f.parent.name not in known:
-            new[f.parent.name] = front(f.read_text(encoding="utf-8", errors="replace"))[0].get("description", "")[:90]
+            about = front(f.read_text(encoding="utf-8", errors="replace"))[0].get("description", "")
+            new[f.parent.name] = {"title": f.parent.name, "get": about[:90], "used": True}
     if new:
         print("NOT IN others.json, please add in plain words: " + ", ".join(new))
-        groups.append(["New", new])
-    return groups
+        groups.insert(0, {"name": "New", "job": "claude", "by": "", "url": "", "skills": new})
+    out = [{"id": n, "shelf": g["name"], "job": g["job"], "author": g["by"], "source": g["url"], "say": "", "used": False, "added": "",
+            **{{"by": "author", "url": "source"}.get(k, k): v for k, v in s.items()}} for g in groups for n, s in g["skills"].items()]
+    return sorted(out, key=lambda s: not s["used"])
+
+
+def moving(item):
+    """The demo of a skill that is not a card: assets/demos/<skill>.html, or .mp4, with a .webp still while 3D loads."""
+    at = HERE / "assets" / "demos" / item["id"]
+    data = lambda ext: base64.b64encode(at.with_suffix(ext).read_bytes()).decode() if at.with_suffix(ext).exists() else ""
+    if at.with_suffix(".html").exists():
+        demo = at.with_suffix(".html").read_text(encoding="utf-8")
+        for x in online(demo):
+            sys.exit(f"NOT BUILT. Fix this first:\n- demos/{at.name}.html: {x}")
+        uses = re.match(r"<!-- uses: (\w+) -->\s*", demo)
+        item["demo"], item["lib"] = (demo[uses.end():], uses[1]) if uses else (demo, "")
+    item["clip"], item["still"] = data(".mp4"), data(".webp")
+    return {k: v for k, v in item.items() if v not in ("", None)}
 
 
 def gallery(root, found, everything):
-    data = [{"id": c["id"], "shelf": c["shelf"], "own": c.get("own", False), "body": c["body"], "demo": c["demo"],
-             **{k: c["meta"].get(k, "") for k in ("title", "use_when", "source", "author", "added", "builds_with")}}
+    data = [{"id": c["id"], "shelf": c["shelf"], "own": c.get("own", False), "card": True, "used": True, "body": c["body"], "demo": c["demo"],
+             "job": c["meta"].get("job") or SHELF_JOB.get(c["shelf"], c["shelf"]),
+             **{k: c["meta"].get(k, "") for k in ("title", "use_when", "say", "get", "source", "author", "added")}}
             for c in everything]
-    used = {c["shelf"] for c in everything}
-    labels = {n: found[n]["label"] if n in found else STARTERS[n][0]
-              for n in [*STARTERS, *[n for n in found if n not in STARTERS]] if n in used or not used}
+    data = [moving(c) if c["own"] else c for c in data] + [moving(s) for s in others(root, found, everything)]
+    jobs = {**JOBS, **{n: s["label"] for n, s in found.items() if n not in SHELF_JOB}}
+    jobs = {n: label for n, label in jobs.items() if any(c["job"] == n for c in data)}
+    lost = sorted({c["job"] for c in data} - set(jobs))
+    if lost:
+        sys.exit(f"NOT BUILT. Unknown job: {', '.join(lost)}. Use one of: {', '.join(JOBS)}")
+    libs = {n: (HERE / "assets" / f"{n}.js").read_text(encoding="utf-8") for n in sorted({c["lib"] for c in data if c.get("lib")})}
     blob = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "assets" / "gallery.html").read_text(encoding="utf-8")
     font = base64.b64encode((HERE / "assets" / "archivo.woff2").read_bytes()).decode()
-    page = page.replace("__FONT__", font).replace("__LABELS__", blob(labels)).replace("__CARDS__", blob(data)).replace("__OTHERS__", blob(others(root, found, everything)))
+    page = page.replace("__FONT__", font).replace("__JOBS__", blob(jobs)).replace("__ALL__", blob(data)).replace("__LIBS__", blob(libs))
     root.mkdir(parents=True, exist_ok=True)
     out = root / "my-skill-gallery.html"   # beside the shelves, because this skill's own folder may be replaced on update
     out.write_text(page, encoding="utf-8")

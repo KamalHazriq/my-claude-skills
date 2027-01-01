@@ -1,6 +1,8 @@
 ---
 title: Which animation library to use
 use_when: Starting something animated and choosing the tool: website motion, video from code, charts, 3D, drag and drop, GIF
+say: Which animation library should I use for this page?
+get: One pick for your job, and why
 source: https://docs.google.com/document/d/1gKCfs6tiDDJ6u9COaCk8Amgn52lzJ1C0d1HvDwgH6xM/edit
 author: "Free guide, list by @maxinspo. Order of use from @madiyarbegenov"
 added: 2026-12-27

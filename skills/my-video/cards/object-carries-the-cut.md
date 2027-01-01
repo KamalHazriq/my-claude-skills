@@ -1,6 +1,8 @@
 ---
 title: One object carries the cut
 use_when: Scene changes in a reel, promo or motion graphic feel like slides, or a video needs to flow with no hard cuts
+say: Join these scenes with no hard cuts
+get: One object that turns into the next scene
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/glass-ui-graphics
 author: "@ryansimmpson"
 added: 2026-12-27

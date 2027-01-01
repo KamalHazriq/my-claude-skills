@@ -1,6 +1,8 @@
 ---
 title: FFmpeg, captions and video tools
 use_when: Any video job on this computer, before picking a tool: trim, reshape to 9:16, add captions, fix loudness, shrink a file, or choose between the installed video skills
+say: Make this video tall and shrink it under 50 MB
+get: The right tool for the job, with commands that are tested
 source: Tools installed on this computer, checked 28 December 2026
 author: own notes
 added: 2026-12-28

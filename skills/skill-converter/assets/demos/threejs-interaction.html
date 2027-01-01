@@ -1,0 +1,6 @@
+<!-- uses: three -->
+<style>#h{position:absolute;width:30px;left:0;top:0;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}</style><svg id="h" viewBox="0 0 24 24"><path d="M4 2l15 11-6.500 1.200L16 21l-3 1.400-3.400-6.700L5 20z" fill="#fff" stroke="#17211c" stroke-width="1.600" stroke-linejoin="round"/></svg>
+<script>const{c,mesh,loop}=stage({bg:'#eadfd0',cam:[0,9,9.4],at:[0,0,.2]});const B=[];for(let x=0;x<9;x++)for(let z=0;z<6;z++){const b=mesh(box(.84,.84,.84,.1),'#1d7a74',(x-4)*.98,0,(z-2.5)*.98);b.k=0;B.push(b)}
+const A=new T.Color('#1d7a74'),Z=new T.Color('#ff6b3d'),p=new T.Vector3(),ray=new T.Raycaster(),m=new T.Vector2();let real=0;addEventListener('pointermove',e=>{real=1;m.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2)});document.addEventListener('pointerleave',()=>real=0);
+loop((t,d)=>{if(!real)m.set(Math.sin(t*.9)*.62,Math.sin(t*1.7)*.45);h.style.display=real?'none':'';h.style.transform=`translate(${(m.x+1)/2*innerWidth-4}px,${(1-m.y)/2*innerHeight-3}px)`;ray.setFromCamera(m,c);const f=-ray.ray.origin.y/ray.ray.direction.y;p.copy(ray.ray.direction).multiplyScalar(f).add(ray.ray.origin);
+B.forEach(b=>{const w=Math.max(0,1-Math.hypot(b.position.x-p.x,b.position.z-p.z)/1.9);b.k+=(w-b.k)*Math.min(1,d*9);b.position.y=b.k*1.25;b.material.color.lerpColors(A,Z,b.k)})})</script>

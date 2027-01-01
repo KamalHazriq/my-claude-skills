@@ -1,6 +1,8 @@
 ---
 title: One word at a time, then a tight stack
 use_when: Captions for a talking reel should feel clean and premium, with only text, no icons, boxes or colour
+say: Add clean one word captions to my talking clip
+get: One word at a time, then a small stack for the line that matters
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/stacked-word-captions
 author: "@ryansimmpson"
 added: 2026-12-27

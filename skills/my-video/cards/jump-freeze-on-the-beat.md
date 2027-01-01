@@ -1,6 +1,8 @@
 ---
 title: Jump, freeze, title on the beat
 use_when: A vlog or trip video needs a punchy opening, there is a clip of someone jumping, dancing or throwing something, or the title should land with the music
+say: Open my vlog with the jump, frozen on the beat
+get: A jump that freezes on the beat, turns vintage and shows the title
 source: https://vt.tiktok.com/ZSt8PRPdf/
 author: "own Singapore opening, from a TikTok the user sent"
 added: 2026-12-28

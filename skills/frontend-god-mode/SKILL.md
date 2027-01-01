@@ -2,6 +2,10 @@
 name: frontend-god-mode
 description: Use for frontend design, builds, redesigns, audits, polish and animation. Covers landing pages, dashboards, portfolios, mobile UI and components. Trigger on requests like "make it premium", "less generic", "anti AI slop", or "improve design taste". Choose a composition from real content, preserve brand constraints, verify interactions and maintain DESIGN.md.
 metadata:
+  title: Frontend god mode
+  say: Make this page look premium and less generic
+  get: A page with one clear idea, strong type and careful motion
+  job: web
   source: https://github.com/Shawnchee/frontend-god-mode
   author: Shawn Chee (MIT), version abae226
   converted: 2026-12-28

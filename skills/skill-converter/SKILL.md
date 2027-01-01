@@ -71,7 +71,7 @@ Never write into skills the user installed from someone else (`gsap-*`, `remotio
 
 Read `references/writing.md` for the format and a finished example. In short:
 
-- `<shelf>/cards/<name>.md`: when to use it, the recipe, exact values, code, what goes wrong.
+- `<shelf>/cards/<name>.md`: when to use it, what to say and what you get, the recipe, exact values, code, what goes wrong.
 - `<shelf>/cards/<name>.html`: a small looping demo, for anything visual. This is what the user sees in their gallery, and it is also your proof that the recipe works.
 
 Write in your own words and credit the creator. Mark which values you read on screen, which you measured from frames, and which you filled in yourself, so nobody later mistakes a guess for the original.

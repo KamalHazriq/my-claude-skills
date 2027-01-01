@@ -1,6 +1,8 @@
 ---
 title: Rate it, then make it a 10
 use_when: The user says "rate it out of 10", "how do I make it a 10" or "what can be improved", or a page, video or deck looks finished and is about to be sent
+say: Rate this page out of 10, then make it a 10
+get: A score, the two or three fixes that matter, and then the fixes done
 source: own chats on this computer, July to December 2026
 author: own notes
 added: 2026-12-28

@@ -15,7 +15,7 @@ The user collects tips from Instagram, TikTok, YouTube and documents. They paste
 
 The tool for this is a skill called `skill-converter`, made for this user. It is installed on their PC and copied in this repo.
 
-**State now:** two batches of links are finished, and the user's own earlier chats were searched for good ways of working. 36 cards on 7 shelves and 2 whole skills are saved. The user's 71 other skills are in `more-skills/` or fetched by one command, and all of them are in the gallery. Nothing is half done. The next thing that happens is that the user pastes more links or files.
+**State now:** two batches of links are finished, and the user's own earlier chats were searched for good ways of working. 36 cards on 7 shelves and 2 whole skills are saved. The user's 71 other skills are in `more-skills/` or fetched by one command, and all of them are in the gallery. On 1 January 2027 the gallery got filters, and a demo with "say this" and "you get" for all 109 skills. Nothing is half done. The next thing that happens is that the user pastes more links or files.
 
 ## 2. Do this first
 
@@ -79,6 +79,7 @@ Already on the PC: `uv`, `node`, `ffmpeg`, `git`, `gh` (signed in), Python, Chro
 | `tools/get-all-skills.sh` | Puts all 81 skills on a computer. It never replaces one that is there |
 | `index.html`, `.nojekyll` | For the online gallery (GitHub Pages, branch `main`). A push updates it by itself, usually within a few minutes. Do not delete them |
 | `tools/film.mjs` | Films demos in real time so you can check them |
+| `tools/demos/` | How the demos of the 71 other skills were made, with the sources |
 
 ## 6. How to do a batch
 
@@ -117,7 +118,8 @@ uv run ~/.claude/skills/skill-converter/scripts/shelf.py list
 
 - Title of about 32 characters at most, or it is cut off on its book in the gallery.
 - `use_when` describes a situation, under 200 characters.
-- `added` is today's date.
+- `say` and `get` are required: the words the user would type, and what they end up with. Plain words, under 90 characters each.
+- `added` is today's date. The gallery shows the latest day under New.
 - Mark every value as seen on screen, said, measured, written or filled in. Never pass off a guess as the creator's number.
 - Your own words, with the creator credited.
 - Demos are one file, load nothing from the internet, loop by themselves, and look right at 360 x 240.
@@ -173,7 +175,7 @@ Then get all the other skills. This one is always safe, because it skips what is
 bash tools/get-all-skills.sh
 ```
 
-**When a new skill by someone else is installed**, add one plain line for it in `skill-converter/assets/others.json`, so that it shows in the gallery (the build tells you which are missing). If its licence allows it, copy it to `more-skills/` with the licence. Never copy `more-skills/` over the PC: the vlog skills there are the full ones.
+**When a new skill by someone else is installed**, add it to `skill-converter/assets/others.json` with a title, `say` and `get`, and make a small demo (see the end of `references/writing.md`). The build tells you which are missing. When the user starts using one that was For later, add `"used": true` to it. If its licence allows it, copy it to `more-skills/` with the licence. Never copy `more-skills/` over the PC: the vlog skills there are the full ones.
 
 A new computer also needs `uv` and `ffmpeg`. Then run `shelf.py build --open` and start a new Claude session, since skills load when a session starts.
 
@@ -214,6 +216,8 @@ Each shelf's `SKILL.md` lists its cards with when to use them. It is made by the
 - **The five animation skills** in one of the posts were already on the PC.
 - **One design skill per page.** `frontend-god-mode` is the first choice for pages and dashboards. The card `which-design-skill` says when to use another. Impeccable was used once, inside one project.
 - **The gallery look.** The user asked for it to be upgraded with `frontend-god-mode`, and that was done on 28 December 2026.
+- **No skill is switched off.** 60 of the 71 other skills have not been used yet, by the chats on the PC. The user was asked and wants to keep them for later, above all Three.js and Remotion. They sit under For later in the gallery.
+- **New links still go in the chat.** When a new find is close to a card that exists, improve that card, so the list stays short.
 - **Other people's skills are copied here.** The user asked for it, to have everything in one place. Remotion's skills and `disk-cleanup` have no licence for copying, so they are fetched.
 
 ## 10. Rules to keep

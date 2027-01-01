@@ -1,6 +1,8 @@
 ---
 title: Which add-on for which job
 use_when: The user asks which Claude skill, plugin or MCP server to install, or sends a "best skills" list, or a job needs a tool Claude lacks
+say: Which add-on do I need to read my Notion?
+get: The right skill, plugin or connector for the job, with its link
 source: https://www.instagram.com/p/DhWgXotjarI/
 author: "Lists by @tahasaqib_pathionai, @duncanrogoff, @theromanknox, @agenticbypunit and @madiyarbegenov"
 added: 2026-12-27

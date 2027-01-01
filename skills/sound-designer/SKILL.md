@@ -2,6 +2,10 @@
 name: sound-designer
 description: Adds sound effects to a finished video edit. Finds every moment that needs a sound, gets free licensed sounds, checks them, places them on the exact frame under the voice, and returns the new video with a table of sounds and credits. Use when the user asks to add sound effects or SFX, sound-design a reel or video, add pops, whooshes, clicks or risers, or says an edit feels flat, empty or unfinished. Works on any finished MP4, whichever skill made it.
 metadata:
+  title: Sound designer
+  say: Add sound effects to my finished reel
+  get: A whoosh, click or pop on the right frame, under the voice
+  job: video
   source: Skill drop, "Give your edit a sound designer that never sleeps" (pasted text)
   author: Mark
   converted: 2026-12-27

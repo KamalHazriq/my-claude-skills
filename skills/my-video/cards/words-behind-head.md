@@ -1,6 +1,8 @@
 ---
 title: Giant words behind the head
 use_when: A talking clip needs a bold headline, a hook with depth, or text that sits behind the person instead of on top
+say: Put huge words behind my head in the first 3 seconds
+get: A bold title that sits behind you and gives depth
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/giant-text-behind-head
 author: "@ryansimmpson"
 added: 2026-12-27

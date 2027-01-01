@@ -1,6 +1,8 @@
 ---
 title: One chart leads the dashboard
 use_when: Building or fixing a dashboard, admin or report page where all cards look equal and nothing stands out
+say: My dashboard looks flat. Make one chart lead
+get: One big chart that answers the main question, and small ones around it
 source: https://github.com/heydamir/unslop
 author: "Damir Sokolovsky (@heydamir), CC BY 4.0. Found through @agenticbypunit"
 added: 2026-12-27

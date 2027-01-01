@@ -1,0 +1,5 @@
+<!-- uses: three -->
+<script>const{s,mesh,floor,room,loop}=stage({bg:'#6d6459',cam:[0,2.1,10.4],at:[0,.8,0],dark:1});room();s.environmentIntensity=.75;floor('#8d8273');const K=new T.PointLight('#fff',60,40);K.position.set(3,6,4);K.castShadow=true;K.shadow.mapSize.set(1024,1024);K.shadow.radius=6;K.shadow.bias=-.003;s.add(K);
+const P=o=>new T.MeshPhysicalMaterial(o),B=[P({color:'#c8553d',roughness:1}),P({color:'#e8c27a',metalness:1,roughness:.18}),P({color:'#eafcff',roughness:.02,transmission:1,thickness:1.2,ior:1.45}),P({color:'#0c5b46',roughness:.5,clearcoat:1,clearcoatRoughness:.05})].map((m,i)=>mesh(ball(.82,64),m,(i-1.5)*1.95,.82));
+for(let i=0;i<13;i++)mesh(box(.4,1.9,.1),i%2?'#1d3557':'#e9dfcc',(i-6)*.75,.95,-1.9);
+loop(t=>B.forEach((b,i)=>b.position.y=.82+Math.max(0,Math.sin(t*2-i*.7))*.35))</script>

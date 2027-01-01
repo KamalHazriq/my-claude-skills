@@ -1,6 +1,8 @@
 ---
 title: Key words on both sides of the face
 use_when: Editing a wide YouTube video, course or hook intro where the speaker is centred and only the key phrase should show
+say: Show only the key words on both sides of my face
+get: Big key words left and right of you, with no subtitles
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/youtube-split-captions
 author: "@ryansimmpson"
 added: 2026-12-27

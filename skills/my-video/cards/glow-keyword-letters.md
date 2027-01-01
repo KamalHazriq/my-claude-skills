@@ -1,6 +1,8 @@
 ---
 title: Glowing keyword, letter by letter
 use_when: A talking clip or title needs one key word to arrive with feeling, warm and cinematic, on the exact word that is said
+say: Make the word "home" glow in, letter by letter
+get: One warm key word that forms as it is said
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/glowing-keywords
 author: "@ryansimmpson"
 added: 2026-12-27

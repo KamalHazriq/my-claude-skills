@@ -1,6 +1,8 @@
 ---
 title: Clean and sort a full disk
 use_when: The computer or a drive is full or slow, or the user wants photos, clips and folders tidied, sorted by date and event, or moved to another drive
+say: Sort my photos by date and free up drive D
+get: A numbered list first. Only the numbers you approve get moved
 source: own chats on this computer, July to December 2026
 author: own notes
 added: 2026-12-28

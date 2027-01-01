@@ -1,6 +1,6 @@
 # History
 
-What happened from 27 to 28 December 2026, so nothing has to be asked or done twice. Add each new batch at the bottom, before "Every message from the user".
+What happened from 27 December 2026 to 1 January 2027, so nothing has to be asked or done twice. Add each new batch at the bottom, before "Every message from the user".
 
 ## Links and files already done
 
@@ -114,6 +114,15 @@ The user asked to look at other chat sessions, and to save the skills they used 
 - The two vlog styles were cleaned for the public repo: no photos, friends, original trip files or song lists. Two Penang files made only to cover one person in that film were taken out, with the lines that used them. The full versions stay on the PC. On 28 December 2026 they were also backed up to the user's new private repo `my-vlog-skills`, all 93 files.
 - The gallery now lists all 71 in plain words. Search finds them, and a click copies the command.
 
+## 1 January 2027: gallery with filters and a demo for every skill
+
+The user asked what to upgrade, thought there were too many skills, and asked which ones they do not use.
+
+- **What is used.** 38 chats on the PC, from 15 June 2026 to 1 January 2027, were searched for skills that ran or were opened. 11 of the 71 other skills were used: `vietnam-vlog-style`, `penang-vlog-style`, `video-director`, `video-motion-craft`, `video-editing-skill`, `make-video`, `watch`, `wrangler`, `durable-objects`, `threejs-fundamentals`, `disk-cleanup`. The other 60 were not. Chats that only ran in the cloud were not counted.
+- **Three ideas were offered:** switch off unused skills, show each skill in use, and add filters. The user said no to the first, because they will use Three.js and Remotion later, and yes to the other two.
+- **Made:** two filters (job, and In use / New / For later / All), "Say this" and "You get" on all 109, 18 live Three.js scenes, 15 clips rendered by Remotion, 40 demos with GSAP, and demos for three cards that had none.
+- **Tested in headless Chrome:** 30 checks of filters, search, empty states, copy, arrow keys, windows, saved address, reduced motion and tap size passed. All 109 demos were opened inside the page, and each one shows a picture and moves. No sideways scrolling at 320, 390, 820, 1280 and 1440 px, light and dark. Not tried on a real phone.
+
 ## Every message from the user
 
 Word for word, in order. Tracking codes at the end of links are left out.
@@ -165,3 +174,9 @@ Word for word, in order. Tracking codes at the end of links are left out.
 19. > Where is the HTML preview here now with the latest skills? Is it deployed on GitHub?
 
 20. > Put gallery online
+
+21. > what to upgrade? filters, more to see application , i think too much skills also new skills i input here?
+
+22. > what skills i dont use?
+
+23. > do number 2 and 3, and for like number 1, the one like 3JS and Remotion, I probably will use it later. Can you just let me see it? Yes, can upgrade the gallery.

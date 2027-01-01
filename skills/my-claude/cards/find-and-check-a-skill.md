@@ -1,6 +1,8 @@
 ---
 title: Find a skill, then check it
 use_when: The user wants a skill for a job, or sends a link to a skill, plugin or MCP server and wants it installed
+say: Find me a skill for editing podcasts, and check it is safe
+get: One or two good picks, with what they do and any risk
 source: https://www.instagram.com/reel/Der2L0-T376/
 author: "@auraguy.ai, on find-skills by vercel-labs"
 added: 2026-12-27

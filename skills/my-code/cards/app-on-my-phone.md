@@ -1,6 +1,8 @@
 ---
 title: Open my app on my phone
 use_when: An app runs on the user's own computer (localhost) and they want to use it on their phone, away from home too, without putting it on the internet
+say: Let me open this app on my phone, away from home too
+get: A private link that only your own devices can open
 source: https://tailscale.com/kb/1312/serve
 author: "own notes, from the net worth app"
 added: 2026-12-28

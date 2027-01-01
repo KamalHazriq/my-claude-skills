@@ -1,0 +1,5 @@
+import {bundle} from '@remotion/bundler';import {renderMedia,getCompositions,openBrowser} from '@remotion/renderer';import fs from 'fs';
+const exe=process.env.EXE,only=process.argv[2]?.split(',');const serveUrl=await bundle({entryPoint:'./src/index.jsx',onProgress:()=>{}});fs.mkdirSync('out',{recursive:true});
+const b=await openBrowser('chrome',{browserExecutable:exe});const cs=(await getCompositions(serveUrl,{puppeteerInstance:b,browserExecutable:exe})).filter(c=>!only||only.includes(c.id));
+const q=[...cs];await Promise.all([1,2,3].map(async()=>{while(q.length){const c=q.shift();try{await renderMedia({composition:c,serveUrl,codec:'h264',crf:25,muted:true,pixelFormat:'yuv420p',x264Preset:'veryslow',outputLocation:`out/${c.id}.mp4`,puppeteerInstance:b,browserExecutable:exe,concurrency:2,logLevel:'error'})}catch(e){console.log('FAIL',c.id,String(e.message).slice(0,300))}}}));
+await b.close({silent:true});console.log(cs.length,'clips',cs.map(c=>c.id.replace('remotion-','')+' '+Math.round(fs.statSync(`out/${c.id}.mp4`).size/1024)+'K').join(', '));process.exit(0)

@@ -1,6 +1,8 @@
 ---
 title: Numbered list over one locked shot
 use_when: Making a "5 tools", "7 tips" or any list reel with someone talking, and it should hold people to the last item
+say: Make a "5 tools" reel from this one shot
+get: Numbers on screen from the start, and names that fill in one by one
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/numbered-list-overlay
 author: "@ryansimmpson, light version from @aidendjohnston"
 added: 2026-12-27

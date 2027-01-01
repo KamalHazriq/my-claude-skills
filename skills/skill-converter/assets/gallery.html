@@ -8,7 +8,7 @@
 @font-face{font-family:Archivo;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 :root{color-scheme:light dark;--bg:#dfe6e1;--case:#cbd5ce;--board:#f3f6f3;--edge:#a9b7ae;--card:#f8faf8;--ink:#14201b;--soft:#4c5b53;--line:#b8c4bc;--code:#e8eeea;--shade:20 40 30}
 @media (prefers-color-scheme:dark){:root{--bg:#121815;--case:#0c110f;--board:#2b3731;--edge:#19221d;--card:#1c2521;--ink:#edf3ef;--soft:#a3b2a9;--line:#38463f;--code:#131a17;--shade:0 8 4}}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html{scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Archivo,"Segoe UI",sans-serif}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -20,16 +20,24 @@ header p{margin:4px 0 0;color:var(--soft)}
 .seek{grid-area:1/2/span 2/3;position:relative}.seek label{display:block;margin-bottom:5px;font-weight:600;font-size:15px}
 .seek input{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:17px}
 
+.jobs{display:flex;flex-wrap:wrap;gap:6px}
+.jobs button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15.5px;font-weight:620;white-space:nowrap}
+.jobs button[style]::before{content:"";width:9px;height:18px;border-radius:2px 2px 0 0;background:var(--c)}
+.jobs i,.state i{font-style:normal;font-weight:450;color:var(--soft)}
+.jobs button:hover{border-color:var(--ink)}.jobs [aria-pressed=true],.state [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.jobs [aria-pressed=true] i,.state [aria-pressed=true] i{color:inherit}
+.state{display:inline-flex;margin:12px 0 20px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--code)}
+.state button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:none;font-weight:620;white-space:nowrap}.state button:not([aria-pressed=true]):hover{text-decoration:underline;text-underline-offset:3px}
+
 .desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,400px);gap:32px;align-items:start}
 .case{background:var(--case);border-radius:10px;box-shadow:inset 0 10px 24px -12px rgb(var(--shade)/.55);overflow:hidden}
 .row{display:flex;align-items:end;padding-top:22px;position:relative}
 .row::after{content:"";position:absolute;inset:auto 0 0;height:36px;background:var(--board);border-bottom:6px solid var(--edge);z-index:0}
 .bay{position:relative;z-index:1;padding:0 4px}
-.books{display:flex;align-items:end;gap:3px;height:244px}
-.spine{position:relative;flex:none;width:var(--w);height:var(--h);padding:0;border:0;border-radius:3px 3px 0 0;background:color-mix(in oklab,var(--c),#08130e var(--k));color:var(--on);transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s}
+.books{display:flex;align-items:end;gap:3px;height:calc(244px*var(--z))}
+.spine{position:relative;flex:none;width:var(--w);height:calc(var(--h)*var(--z));padding:0;border:0;border-radius:3px 3px 0 0;background:color-mix(in oklab,var(--c),#08130e var(--k));color:var(--on);transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s}
 .spine::before,.spine::after{content:"";position:absolute;inset:10px 0 auto;height:2px;background:currentColor;opacity:.45}.spine::after{inset:auto 0 10px}
-.spine span{position:absolute;inset:20px 0 18px;writing-mode:vertical-rl;font-weight:680;font-stretch:76%;font-size:15px;line-height:var(--w);white-space:nowrap;overflow:hidden;text-align:start}
-.spine:hover{transform:translateY(-6px)}.spine[aria-current=true]{transform:translateY(-16px)}.spine.miss{opacity:.16}
+.spine span{position:absolute;inset:20px 0 18px;writing-mode:vertical-rl;font-weight:680;font-stretch:76%;font-size:calc(var(--f)*(.4 + .6*var(--z)));line-height:var(--w);white-space:nowrap;overflow:hidden;text-align:start}
+.spine:hover{transform:translateY(-6px)}.spine[aria-current=true]{transform:translateY(-16px)}
 .spine:focus-visible{outline-offset:-5px;outline-color:currentColor}
 .tag{display:flex;align-items:center;gap:6px;height:30px;margin-bottom:6px;padding:0 6px;border:0;border-radius:5px;background:none;font-size:14.5px;font-weight:650;white-space:nowrap}
 .tag i{font-style:normal;font-weight:450;color:var(--soft)}.tag:hover{text-decoration:underline;text-underline-offset:3px}
@@ -38,32 +46,28 @@ header p{margin:4px 0 0;color:var(--soft)}
 
 .stage{position:sticky;top:20px;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 24px 50px -28px rgb(var(--shade)/.55)}
 .view{display:block;width:100%;aspect-ratio:3/2;background:var(--c);color:var(--on);position:relative;overflow:hidden}.view[data-i]{background:var(--code)}
-.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
-.view b{position:absolute;inset:auto 20px 16px;font-size:30px;line-height:1.02;font-weight:780;font-stretch:84%;letter-spacing:-.02em}
-.say{padding:18px 20px 20px;min-height:258px;display:flex;flex-direction:column}
+.view>*{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}.view video,.view img{object-fit:cover}
+.view b{inset:auto 20px 16px;width:auto;height:auto;font-size:30px;line-height:1.02;font-weight:780;font-stretch:84%;letter-spacing:-.02em}
+.say{padding:18px 20px 20px;min-height:322px;display:flex;flex-direction:column}
 .kind{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--soft)}.kind::before{content:"";width:9px;height:18px;border-radius:2px 2px 0 0;background:var(--c)}
-.say h2{margin:6px 0 6px;font-size:25px;line-height:1.12;font-weight:740;letter-spacing:-.02em;text-wrap:balance}.say .when{margin:0 0 16px;color:var(--soft);font-size:15.5px;line-height:1.45}
+.say h2{margin:6px 0 12px;font-size:25px;line-height:1.12;font-weight:740;letter-spacing:-.02em;text-wrap:balance}
+.do{margin:0 0 18px}.do dt{font-size:14.5px;font-weight:600;color:var(--soft)}.do dd{margin:1px 0 12px;line-height:1.4}.do dd:last-child{margin-bottom:0}.do .line{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
 .acts{display:flex;gap:10px;margin-top:auto}
 .go,.alt{min-height:46px;padding:0 16px;border-radius:10px;font-weight:650;border:1px solid transparent;white-space:nowrap}.go{background:var(--ink);color:var(--bg)}.alt{background:none;border-color:var(--line)}.alt:hover{border-color:var(--ink)}.go:active,.alt:active{transform:translateY(1px)}
 
 .all{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:44px 0 16px;min-height:46px}.all h2{margin:0;font-size:25px;font-weight:740;letter-spacing:-.02em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(268px,100%),1fr));gap:28px 20px}
-.tile{display:block;border:0;padding:0;text-align:left;background:none;min-width:0}
+.tile{display:block;align-self:start;border:0;padding:0;text-align:left;background:none;min-width:0}
 .tile .view{border-radius:10px;transition:transform .3s cubic-bezier(.16,1,.3,1)}.tile:hover .view{transform:translateY(-4px)}
 .tile h3{display:flex;align-items:baseline;gap:9px;margin:11px 0 3px;font-size:17.5px;line-height:1.25;font-weight:680;letter-spacing:-.01em}.tile h3::before{content:"";flex:none;width:8px;height:14px;border-radius:2px 2px 0 0;background:var(--c)}
 .tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .none{grid-column:1/-1;margin:0;color:var(--soft);font-size:17px}
 
-#more>p{margin:0 0 4px;color:var(--soft);max-width:65ch}
-.set h3{margin:26px 0 6px;font-size:17.5px;font-weight:700}
-.set div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 24px}
-.tool{display:flex;flex-direction:column;width:100%;min-height:62px;padding:9px 0 10px;border:0;border-top:1px solid var(--line);background:none;text-align:left}
-.tool b{display:block;font-weight:650;overflow-wrap:anywhere}.tool span{color:var(--soft);font-size:15px;line-height:1.4}
-.tool:hover b{text-decoration:underline;text-underline-offset:3px}
-
 dialog{width:min(1120px,calc(100vw - 32px));height:min(780px,calc(100dvh - 32px));padding:0;border:0;border-radius:14px;background:var(--card);color:var(--ink);overflow:hidden}
 dialog::backdrop{background:rgb(8 14 11/.66)}
-.open{display:grid;grid-template-columns:1.1fr 1fr;height:100%}.open .view{aspect-ratio:auto;height:100%}
+.open:not(.one){display:grid;grid-template-columns:1.1fr 1fr;height:100%}.open:not(.one) .view{aspect-ratio:auto;height:100%}
+dialog.big{width:min(860px,calc(100vw - 32px),88dvh);height:fit-content;max-height:calc(100dvh - 32px);overflow:auto}.big .view{aspect-ratio:3/2}.big .turn iframe{pointer-events:auto;cursor:grab}
+.big .read{overflow:visible;padding:22px 28px 26px}.big .by{margin-bottom:14px}.big .x{background:var(--card)}
 .read{overflow:auto;padding:30px 32px 40px;overflow-wrap:break-word;min-width:0}.read>h2{margin:0 48px 6px 0;font-size:30px;line-height:1.1;font-weight:760;letter-spacing:-.025em;text-wrap:balance}
 .by{margin:0 0 16px;color:var(--soft)}.by a,.md a{color:inherit;text-underline-offset:3px}
 .x{position:absolute;top:14px;right:14px;z-index:1;width:46px;height:46px;border:0;border-radius:50%;background:var(--code);display:grid;place-items:center}
@@ -72,32 +76,40 @@ dialog::backdrop{background:rgb(8 14 11/.66)}
 .md pre{margin:10px 0;padding:14px;background:var(--code);border-radius:8px;overflow:auto}.md pre code{padding:0;background:none}
 .md .tb{overflow-x:auto}.md table{width:100%;border-collapse:collapse;font-size:15px}.md th,.md td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}.md th{font-weight:650;color:var(--soft)}
 
-@media (max-width:999px){.desk{grid-template-columns:minmax(0,1fr);gap:20px}.stage{position:static;display:grid;grid-template-columns:1.1fr 1fr}.say{min-height:0}}
+@media (max-width:999px){.desk{grid-template-columns:minmax(0,1fr);gap:20px}.stage{position:static;display:grid;grid-template-columns:1.1fr 1fr}.stage .view{aspect-ratio:auto}.say{min-height:322px}}
 @media (max-width:699px){.wrap{padding:0 16px 60px}header{display:block;padding:20px 0 14px}.seek{margin-top:14px}
 .case{overflow-x:auto;margin:0 -16px;border-radius:0;scrollbar-width:thin}.row{width:max-content;min-width:100%;padding:20px 12px 0}.row::after{height:50px}.tag{height:44px}
-.stage{display:block;margin-top:0}.say{min-height:236px}.acts>*{flex:1}.grid{gap:26px}.open{grid-template-columns:1fr;grid-template-rows:34% 1fr}.read{padding:22px 18px 32px}.all{margin-top:34px}}
+.stage{display:block;margin-top:0}.stage .view{aspect-ratio:3/2}.say{min-height:306px}
+.jobs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:3px 16px;scrollbar-width:none}.state{display:flex;margin:10px 0 14px}.state button{flex:1 0 auto;padding:0 8px}.state i{display:none}.big .read{padding:18px 18px 22px}
+.acts>*{flex:1}.grid{grid-template-columns:1fr 1fr;gap:22px 14px}.tile .view b{inset:auto 12px 10px;font-size:19px}.tile h3{gap:7px;font-size:16px}.tile p{font-size:14.5px}.open:not(.one){grid-template-columns:1fr;grid-template-rows:34% 1fr}.read{padding:22px 18px 32px}.all{margin-top:34px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>Skill shelf</h1><p id="note"></p><div class="seek"><label for="find">Find a technique</label><input id="find" type="search" autocomplete="off" placeholder="captions, jump, colour"></div></header>
-  <div class="desk"><nav class="case" id="case" aria-label="Bookcase"></nav><section class="stage" id="stage" aria-label="Picked technique" aria-live="polite"></section></div>
-  <div class="all"><h2 id="head"></h2><button class="alt" id="clear" hidden>Show all</button></div>
+  <header><h1>Skill shelf</h1><p id="note"></p><div class="seek"><label for="find">Find a skill</label><input id="find" type="search" autocomplete="off" placeholder="captions, glow, map"></div></header>
+  <div class="jobs" id="jobs" role="group" aria-label="Job"></div>
+  <div class="state" id="state" role="group" aria-label="Which skills"></div>
+  <div class="desk"><nav class="case" id="case" aria-label="Bookcase"></nav><section class="stage" id="stage" aria-label="Picked skill" aria-live="polite"></section></div>
+  <div class="all"><h2 id="head"></h2><button class="alt" id="clear"></button></div>
   <main class="grid" id="grid"></main>
-  <section id="more" aria-labelledby="morehead"><div class="all"><h2 id="morehead"></h2></div><p>These are installed too. Click one to copy its command, paste it in Claude, then say what you want.</p><div id="sets"></div></section>
   <p id="told" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 </div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
-const LABELS=__LABELS__,CARDS=__CARDS__,OTHERS=__OTHERS__;
-const INKS={"my-motion":["#f4502f","#1b0703"],"my-ui":["#2355e8","#fff"],"my-video":["#f7b118","#1c1300"],"my-claude":["#0b7f5f","#fff"],"my-dashboard":["#22b4d1","#00191f"],"my-code":["#56657a","#fff"],"my-computer":["#93592a","#fff"],own:["#bd2f78","#fff"]};
+const JOBS=__JOBS__,ALL=__ALL__,LIBS=__LIBS__;
+const INKS={video:["#f7b118","#1c1300"],film:["#bd2f78","#fff"],web:["#2355e8","#fff"],"3d":["#f4502f","#1b0703"],app:["#22b4d1","#00191f"],claude:["#0b7f5f","#fff"],pc:["#93592a","#fff"]};
 const MORE=[["#7a3fb0","#fff"],["#9dbb12","#141a00"],["#a8323a","#fff"],["#3d6f80","#fff"]];
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
-const kind=c=>c.own?"own":c.shelf,label=n=>n=="own"?"Whole skills":LABELS[n]||n;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const paint=n=>{const[c,o]=INKS[n]||MORE[[...n].reduce((a,c)=>a+c.charCodeAt(),0)%MORE.length];return`--c:${c};--on:${o}`};
 const link=u=>/^https?:\/\//.test(u)?esc(u):"";
-let only="",word="",cur=0,wide=0,wait=0;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,mouse=matchMedia("(hover:hover)").matches;
+
+/* What is on show: a job, a state, or a searched word. The address keeps the first two, such as #3d or #video/later. */
+const LAST=ALL.reduce((a,c)=>c.added>a?c.added:a,""),STATES={use:["In use",c=>c.used],new:["New",c=>c.added&&c.added==LAST],later:["For later",c=>!c.used],all:["All",c=>1]};
+let job="",state="use",word="",cur=-1,wide=0,wait=0,hit=[];
+const now=()=>word?"all":state;
+const fits=c=>(!job||c.job==job)&&STATES[now()][1](c)&&(!word||[c.title,c.id,c.say,c.get,c.use_when,c.author,c.shelf,c.body].join(" ").toLowerCase().includes(word));
 
 function md(src){
   const blocks=[];
@@ -116,80 +128,96 @@ function md(src){
       return`<${t}>${it.map(i=>`<li>${inl(i)}</li>`).join("")}</${t}>`}
     return`<p>${inl(L.join(" "))}</p>`}).join("")}
 
-const frame=c=>{const f=document.createElement("iframe");f.sandbox="allow-scripts";f.title="Demo: "+c.title;f.tabIndex=-1;f.srcdoc=c.demo;return f};
-const eye=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,c=CARDS[v.dataset.i];
-  if(e.isIntersecting&&!v.firstChild)v.append(frame(c));else if(!e.isIntersecting)v.textContent=""}),{rootMargin:"200px"});
-const fits=c=>(!only||kind(c)==only)&&(!word||(c.title+c.use_when+c.author+c.body).toLowerCase().includes(word));
-const face=(c,i)=>`<span class="view" ${c.demo?`data-i="${i}"`:""}>${c.demo?"":`<b>${esc(c.title)}</b>`}</span>`;
+/* A demo is a small page of its own. The ones that need Three.js or GSAP share one copy of it, kept in LIBS. */
+const BASE='<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="color-scheme" content="light dark"><style>*{box-sizing:border-box}html,body{height:100%}body{margin:0;overflow:hidden;position:relative;font-family:"Segoe UI",system-ui,sans-serif}.s{position:absolute;inset:0;width:100%;height:100%}</style><body>';
+const clips={},clip=c=>clips[c.id]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(c.clip),x=>x.charCodeAt())],{type:"video/mp4"}));
+const live=c=>{if(c.clip){const v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.autoplay=!calm;v.ariaLabel="Demo: "+c.title;v.src=clip(c);if(calm)v.onloadedmetadata=()=>v.currentTime=2.7;return v}
+  const f=document.createElement("iframe");f.sandbox="allow-scripts";f.title="Demo: "+c.title;f.tabIndex=-1;f.srcdoc=c.lib?`${BASE}<script>${LIBS[c.lib]}<\/script>${c.demo}`:c.demo;return f};
+const moves=c=>c.demo||c.clip,still=c=>c.still?`<img alt="" src="data:image/webp;base64,${c.still}">`:"";
+const face=(c,i)=>`<span class="view" ${moves(c)?`data-i="${i}"`:""}>${moves(c)?still(c):`<b>${esc(c.title)}</b>`}</span>`;
+const play=(v,c)=>{if(!v.querySelector("iframe,video"))v.append(live(c))},stop=v=>v.querySelector("iframe,video")?.remove();
+
+/* Tiles only move while they are near the screen. Browsers allow few 3D scenes at once, so the ones nearest the middle go first. */
+const near=new Set,eye=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target,c=ALL[v.dataset.i];
+  if(c.lib=="three")e.isIntersecting?near.add(v):(near.delete(v),stop(v));else e.isIntersecting?play(v,c):stop(v)});turn()},{rootMargin:"160px"});
+let busy=0;const turn=()=>{clearTimeout(busy);busy=setTimeout(()=>{const far=v=>{const r=v.getBoundingClientRect();return Math.hypot(r.top+r.height/2-innerHeight/2,(r.left+r.width/2-innerWidth/2)/9)};
+  [...near].sort((a,b)=>far(a)-far(b)).forEach((v,k)=>k<(mouse?8:2)?play(v,ALL[v.dataset.i]):stop(v))},140)};
+addEventListener("scroll",()=>near.size&&turn(),{passive:true});
 
 /* Fill the boards: big shelves first, small ones share a board. A shelf too long for one board is split evenly. */
 function shelf(first){
-  const W=$("#case").clientWidth,strip=innerWidth<700,step=strip?41:32;wide=innerWidth;
-  const own=CARDS.some(c=>c.own)?["own"]:[],bays=[];
-  [...Object.keys(LABELS),...own].map(n=>[n,CARDS.map((c,i)=>i).filter(i=>kind(CARDS[i])==n)]).filter(b=>b[1].length).sort((a,b)=>b[1].length-a[1].length).forEach(([n,L])=>{
+  const W=$("#case").clientWidth,strip=innerWidth<700,step=strip?41:hit.length>70?27:32,bays=[];wide=innerWidth;
+  Object.keys(JOBS).map(n=>[n,hit.filter(i=>ALL[i].job==n)]).filter(b=>b[1].length).sort((a,b)=>b[1].length-a[1].length).forEach(([n,L])=>{
     const parts=strip?1:Math.ceil(L.length/Math.max(1,Math.floor((W-8)/step))),per=Math.ceil(L.length/parts);
     for(let k=0;k<parts;k++)bays.push({n,all:L.length,L:L.slice(k*per,k*per+per)})});
   const rows=[];
-  for(const b of bays){b.w=Math.max(b.L.length*step-3,label(b.n).length*7.6+42)+8;
+  for(const b of bays){b.w=Math.max(b.L.length*step-3,JOBS[b.n].length*7.6+42)+8;
     const r=rows.find(r=>strip||r.w+b.w<=W);r?(r.w+=b.w,r.b.push(b)):rows.push({w:b.w,b:[b]})}
   let n=0;
-  $("#case").innerHTML=rows.map(r=>{const k=r.b.reduce((a,b)=>a+b.L.length,0),w=strip?38:Math.min(40,29+Math.max(0,W-r.w)/k);
-    return`<div class="row" style="--w:${w.toFixed(1)}px">${r.b.map(b=>`<div class="bay" style="${paint(b.n)}"><div class="books">${b.L.map((i,j)=>{const t=CARDS[i].title;return`<button class="spine" data-book="${i}" tabindex="-1" style="--k:${j%3*7}%;--n:${n++};--h:${Math.min(226,Math.max(158,t.length*6.6+48))}px"><span${t.length>27?` style="font-size:${Math.max(11.5,Math.min(15,186/(t.length*.425))).toFixed(1)}px"`:""}>${esc(t)}</span></button>`}).join("")}</div><button class="tag" data-only="${esc(b.n)}">${esc(label(b.n))}<i>${b.all}</i></button></div>`).join("")}</div>`}).join("");
-  $("#case").classList.toggle("fresh",!!first);mark()}
+  $("#case").innerHTML=rows.map(r=>{const k=r.b.reduce((a,b)=>a+b.L.length,0),z=rows.length<2&&innerWidth>999?1.55:1,w=strip?38:Math.min(z>1?50:40,step-3+Math.max(0,W-r.w)/k);
+    return`<div class="row" style="--w:${w.toFixed(1)}px;--z:${z}">${r.b.map(b=>`<div class="bay" style="${paint(b.n)}"><div class="books">${b.L.map((i,j)=>{const t=ALL[i].title;return`<button class="spine" data-book="${i}" tabindex="-1" style="--k:${j%3*7}%;--n:${Math.min(50,n++)};--h:${Math.min(226,Math.max(158,t.length*6.6+48))}px;--f:${t.length>27?Math.max(11.5,Math.min(15,186/(t.length*.425))).toFixed(1):15}px"><span>${esc(t)}</span></button>`}).join("")}</div><button class="tag" data-job="${esc(b.n)}">${esc(JOBS[b.n])}<i>${b.all}</i></button></div>`).join("")}</div>`}).join("");
+  $("#case").classList.toggle("fresh",!!first);$("#case").scrollLeft=0;mark()}
 
 function mark(){
-  $$(".spine").forEach(b=>{const i=+b.dataset.book;b.classList.toggle("miss",!fits(CARDS[i]));b.setAttribute("aria-current",i==cur);b.tabIndex=i==cur?0:-1});
-  $$(".tag").forEach(b=>b.setAttribute("aria-pressed",b.dataset.only==only))}
+  $$(".spine").forEach(b=>{const i=+b.dataset.book;b.setAttribute("aria-current",i==cur);b.tabIndex=i==cur?0:-1});
+  $$("[data-job]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.job==job));
+  $$("[data-state]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.state==now());b.lastChild.textContent=ALL.filter(c=>(!job||c.job==job)&&STATES[b.dataset.state][1](c)).length})}
 
+const does=c=>`<dl class="do">${c.say?`<dt>Say this</dt><dd class="line">\u201c${esc(c.say)}\u201d</dd>`:""}<dt>You get</dt><dd>${esc(c.get||c.use_when)}</dd></dl>`;
 function show(i){
-  const c=CARDS[i],s=$("#stage");if(!c||s.dataset.at==i)return;
-  cur=i;s.dataset.at=i;s.style.cssText=paint(kind(c));
-  s.innerHTML=`${face(c,i)}<div class="say"><p class="kind">${esc(label(kind(c)))}</p><h2>${esc(c.title)}</h2><p class="when">${esc(c.use_when)}</p><div class="acts"><button class="go" data-copy="${i}">Copy prompt</button><button class="alt" data-open="${i}">Read the recipe</button></div></div>`;
-  if(c.demo)s.querySelector(".view").append(frame(c));mark()}
+  const c=ALL[i],s=$("#stage");if(!c||s.dataset.at==i)return;
+  cur=i;s.dataset.at=i;s.style.cssText=paint(c.job);
+  s.innerHTML=`${face(c,i)}<div class="say"><p class="kind">${esc(JOBS[c.job])}${c.used?"":", for later"}</p><h2>${esc(c.title)}</h2>${does(c)}<div class="acts"><button class="go" data-copy="${i}">Copy this</button><button class="alt" data-open="${i}">${c.card?"Read the recipe":"See it big"}</button></div></div>`;
+  if(moves(c))play(s.querySelector(".view"),c);mark()}
 
-function grid(){
-  eye.disconnect();
-  const hit=CARDS.map((c,i)=>i).filter(i=>fits(CARDS[i])),top=i=>word&&CARDS[i].title.toLowerCase().includes(word)?1:0;
-  hit.sort((a,b)=>top(b)-top(a));
-  const more=tools();
-  $("#head").textContent=word?`${hit.length} found${only?" in "+label(only):""}`:only?`${label(only)}, ${hit.length}`:`All ${CARDS.length}, newest first`;
-  $("#clear").hidden=!only&&!word;
-  $("#grid").innerHTML=hit.map(i=>{const c=CARDS[i];return`<button class="tile" data-open="${i}" style="${paint(kind(c))}">${face(c,i)}<h3>${esc(c.title)}</h3><p>${esc(c.use_when)}</p></button>`}).join("")
-    ||`<p class="none">${CARDS.length?more?"No saved technique matches, but see the skills below.":"Nothing matches. Try a shorter word, or show all.":"Nothing saved yet. Paste a video link or a document in the chat, and it lands here."}</p>`;
+function draw(first){
+  eye.disconnect();near.clear();
+  hit=ALL.map((c,i)=>i).filter(i=>fits(ALL[i]));const top=i=>word&&ALL[i].title.toLowerCase().includes(word)?1:0;hit.sort((a,b)=>top(b)-top(a));
+  const at=now(),day=LAST&&new Date(LAST+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+  $("#head").textContent=word?`${hit.length} found${job?" in "+JOBS[job]:""}`:[job?JOBS[job]:"",at=="all"&&job?"":at=="new"?`New, saved ${day}`:STATES[at][0]].filter(Boolean).join(", ")+`: ${hit.length}`;
+  $("#clear").hidden=hit.length==ALL.length;$("#clear").textContent=`Show all ${ALL.length}`;
+  $("#grid").innerHTML=hit.map(i=>{const c=ALL[i];return`<button class="tile" data-open="${i}" style="${paint(c.job)}">${face(c,i)}<h3>${esc(c.title)}</h3><p>${esc(c.get||c.use_when)}</p></button>`}).join("")
+    ||`<p class="none">${word?"Nothing matches. Try a shorter word, or show all.":at=="new"?"Nothing new for this job. Paste a link in the chat, and it lands here.":"Nothing here. Try another job, or show all."}</p>`;
+  $(".desk").hidden=!hit.length;if(hit.length){shelf(first);if(word)show(hit[0]);else if(!hit.includes(cur))show(+$(".spine").dataset.book)}else mark();
   $$("#grid .view[data-i]").forEach(v=>eye.observe(v));
-  if(hit.length&&(word||!hit.includes(cur)))show(hit[0]);mark()}
-
-function tools(){
-  const sets=only?[]:OTHERS.map(([g,L])=>[g,Object.entries(L).filter(([n,w])=>!word||(g+n+w).toLowerCase().includes(word))]).filter(s=>s[1].length),n=sets.reduce((a,s)=>a+s[1].length,0);
-  $("#more").hidden=!n;$("#morehead").textContent=word?`${n} more ${n==1?"skill":"skills"} found`:`${n} more skills`;
-  $("#sets").innerHTML=sets.map(([g,L])=>`<div class="set"><h3>${esc(g)}</h3><div>${L.map(([n,w])=>`<button class="tool" data-tool="${esc(n)}"><b>${esc(n)}</b><span>${esc(w)}</span></button>`).join("")}</div></div>`).join("");return n}
+  const on=$("#jobs [aria-pressed=true]"),bar=$("#jobs");if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.offsetLeft-60;
+  if(!first)history.replaceState(null,"","#"+[job,state==(job?"all":"use")?"":state].filter(Boolean).join("/"))}
 
 function open(i){
-  const c=CARDS[i],d=$("#dlg"),u=link(c.source);
-  d.style.cssText=paint(kind(c));
-  d.innerHTML=`<button class="x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="open">${face(c,i)}<div class="read" tabindex="0" role="region" aria-label="Recipe"><h2 id="dt">${esc(c.title)}</h2><p class="by">${u?`From <a href="${u}" target="_blank" rel="noreferrer">${esc(c.author||"this link")}</a>`:`From ${esc([c.source,c.author=="own notes"?"":c.author].filter(Boolean).join(", "))}`}, saved ${esc(c.added)}</p><button class="go" data-copy="${i}">Copy prompt</button><div class="md">${md(c.body)}</div></div></div>`;
-  if(c.demo)d.querySelector(".view").append(frame(c));
-  d.querySelector(".x").onclick=()=>d.close();d.showModal()}
+  const c=ALL[i],d=$("#dlg"),u=link(c.source);
+  d.style.cssText=paint(c.job);d.className=c.card?"":"big";
+  const from=u?`From <a href="${u}" target="_blank" rel="noreferrer">${esc(c.author||"this link")}</a>`:c.card?`From ${esc([c.source,c.author=="own notes"?"":c.author].filter(Boolean).join(", "))}`:c.author=="made for you"?"Made for you":"";
+  d.innerHTML=`<button class="x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="open${c.card?"":" one"}">${face(c,i)}<div class="read"${c.card?' tabindex="0" role="region" aria-label="Recipe"':""}><h2 id="dt">${esc(c.title)}</h2><p class="by">${from}${c.added?`, saved ${esc(c.added)}`:""}${c.card?"":`${from?". ":""}Its name in Claude is <code>${esc(c.id)}</code>.`}${c.lib=="three"?" Drag the picture to turn it.":""}</p>${does(c)}<button class="go" data-copy="${i}">Copy this</button>${c.card?`<div class="md"><h3>When to use it</h3><p>${esc(c.use_when)}</p>${md(c.body)}</div>`:""}</div></div>`;
+  if(moves(c)){const v=d.querySelector(".view");play(v,c);if(c.lib=="three")v.classList.add("turn");if(calm&&c.clip)v.firstChild.controls=true}
+  d.querySelector(".x").onclick=()=>d.close();d.showModal();d.scrollTop=0}
 
-async function copy(b){const n=b.dataset.tool,c=CARDS[b.dataset.copy],t=n?`/${n} `:c.own?`/${c.id} `:`Use "${c.title}" from my ${c.shelf} skill on `,s=n?b.lastChild:b,was=s.textContent;if(was=="Copied")return;
+/* The copied words start with the skill's name, so Claude picks the right one. */
+const words=c=>c.card&&!c.own?`/${c.shelf} ${c.title}: ${c.say}`:`/${c.id} ${c.say||""}`;
+async function copy(b){const t=words(ALL[b.dataset.copy]),was=b.textContent;if(was=="Copied")return;
   try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;b.after(a);a.select();document.execCommand("copy");a.remove()}
-  s.textContent="Copied";$("#told").textContent="Prompt copied";setTimeout(()=>{s.textContent=was;$("#told").textContent=""},1600)}
+  b.textContent="Copied";$("#told").textContent="Copied. Paste it in Claude";setTimeout(()=>{b.textContent=was;$("#told").textContent=""},1600)}
 
-document.addEventListener("click",e=>{const q=a=>e.target.closest(`[data-${a}]`),o=q("open"),t=q("only"),k=q("book"),p=q("copy")||q("tool");
+document.addEventListener("click",e=>{const q=a=>e.target.closest(`[data-${a}]`),o=q("open"),j=q("job"),s=q("state"),k=q("book"),p=q("copy");
   if(k)show(+k.dataset.book);else if(p)copy(p);else if(o)open(+o.dataset.open);
-  else if(t){only=only==t.dataset.only?"":t.dataset.only;grid()}
+  else if(j){const n=j.dataset.job,board=j.closest("#case");job=n&&job==n?"":n;state=job?"all":"use";draw();if(board)$(`#jobs [data-job="${job}"]`).focus({preventScroll:true})}
+  else if(s){state=s.dataset.state;word=$("#find").value="";draw()}
   if(e.target.id=="dlg")e.target.close()});
 $("#case").addEventListener("pointerover",e=>{const b=e.target.closest(".spine");clearTimeout(wait);if(b&&e.pointerType=="mouse")wait=setTimeout(()=>show(+b.dataset.book),110)});
 $("#case").addEventListener("pointerleave",()=>clearTimeout(wait));
 $("#case").addEventListener("keydown",e=>{const b=e.target.closest(".spine"),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!b||!d)return;
-  e.preventDefault();const L=[...$$(".spine:not(.miss)")],n=L[(L.indexOf(b)+d+L.length)%L.length];if(n){show(+n.dataset.book);n.focus()}});
+  e.preventDefault();const L=[...$$(".spine")],n=L[(L.indexOf(b)+d+L.length)%L.length];if(n){show(+n.dataset.book);n.focus()}});
 document.addEventListener("keydown",e=>{if(e.key=="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!$("#dlg").open){e.preventDefault();$("#find").focus()}});
 $("#dlg").addEventListener("close",e=>e.target.innerHTML="");
-$("#find").oninput=e=>{word=e.target.value.trim().toLowerCase();grid()};
-$("#clear").onclick=()=>{only=word=$("#find").value="";grid();$("#find").focus()};
-addEventListener("resize",()=>{if(innerWidth!=wide)shelf()});
-if(CARDS.length){$("#note").textContent=`${CARDS.length} saved. Pick a book to see it move. Paste a link in the chat to add another.`;shelf(1);show(+$(".spine").dataset.book)}else $(".desk").hidden=$(".seek").hidden=true;
-grid();
+$("#find").oninput=e=>{word=e.target.value.trim().toLowerCase();draw()};
+$("#clear").onclick=()=>{job=word=$("#find").value="";state="all";draw();$("#find").focus({preventScroll:true})};
+addEventListener("resize",()=>{if(innerWidth!=wide&&hit.length)shelf()});
+
+$("#note").textContent=`${ALL.length} skills. Pick a book to see it work, copy the words, then paste them in Claude.`;
+$("#jobs").innerHTML=`<button data-job="">Any job</button>`+Object.entries(JOBS).map(([n,l])=>`<button data-job="${esc(n)}" style="${paint(n)}">${esc(l)}<i>${ALL.filter(c=>c.job==n).length}</i></button>`).join("");
+$("#state").innerHTML=Object.entries(STATES).map(([n,[l]])=>`<button data-state="${n}">${l} <i></i></button>`).join("");
+const hash=()=>{const h=decodeURIComponent(location.hash.slice(1)).split("/");job=h.find(x=>JOBS[x])||"";state=h.find(x=>STATES[x])||(job?"all":"use")};
+addEventListener("hashchange",()=>{hash();word=$("#find").value="";draw()});
+hash();draw(1);
 </script>
 </body>
 </html>

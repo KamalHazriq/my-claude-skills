@@ -1,6 +1,8 @@
 ---
 title: Interview me first
 use_when: The user says "interview me" or "grill me", or a job is big and open, such as a new app, a redesign or a vlog, and a wrong guess would waste an hour
+say: Interview me first, then build my trip app
+get: A few sharp questions before any work starts
 source: own chats on this computer, July to December 2026
 author: own notes
 added: 2026-12-28

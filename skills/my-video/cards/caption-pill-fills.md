@@ -1,6 +1,8 @@
 ---
 title: Caption pill fills as you speak
 use_when: Captions for a faceless explainer, app demo or screen recording on a light background, clean and friendly instead of loud
+say: Add the caption pill to my app demo
+get: A white pill where each word turns black as it is said
 source: https://www.instagram.com/reel/Der2L0-T376/
 author: "@auraguy.ai"
 added: 2026-12-27

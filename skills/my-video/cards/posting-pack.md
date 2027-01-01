@@ -1,6 +1,8 @@
 ---
 title: Captions, covers and credits
 use_when: A video is finished and about to be posted: the user wants captions, a title, chapters, thumbnails or music credits, or asks if a song will be muted
+say: My vlog is done. Make the captions and thumbnails
+get: Titles, captions, covers and music credits in one folder
 source: own chats on this computer, July to December 2026
 author: own notes
 added: 2026-12-28

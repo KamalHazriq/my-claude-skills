@@ -1,0 +1,8 @@
+<!-- uses: three -->
+<script>const{s,mesh,floor,loop}=stage({bg:'#ffd66b',cam:[4.2,2.6,7],at:[0,1.35,0]});floor('#f7c84f');const g=new T.Group();s.add(g);
+const limb=(n,c,x,y,l,w)=>{const p=new T.Group();p.name=n;p.position.set(x,y,0);g.add(p);mesh(new T.CapsuleGeometry(w,l,8,20),c,0,-l/2,0,p);return p};
+mesh(new T.CapsuleGeometry(.42,.6,10,32),'#e4452b',0,1.62,0,g);mesh(ball(.44),'#8a5a3c',0,2.7,0,g);mesh(ball(.46),'#2b1a12',0,2.8,-.07,g);[-.15,.15].forEach(x=>mesh(ball(.05),'#1a100b',x,2.68,.42,g));
+limb('armL','#8a5a3c',-.58,2,.62,.12);limb('armR','#8a5a3c',.58,2,.62,.12);limb('legL','#23406b',-.22,1.1,.72,.16);limb('legR','#23406b',.22,1.1,.72,.16);
+const q=[0,.35,.7],k=(n,a)=>new T.NumberKeyframeTrack(n+'.rotation[x]',q,[a,-a,a]),m=new T.AnimationMixer(g);m.clipAction(new T.AnimationClip('walk',.7,[k('armL',.75),k('armR',-.75),k('legL',-.65),k('legR',.65)])).play();
+const S=[...Array(9)].map((_,i)=>mesh(box(.5,.04,.9,.02),'#fff3cf',-1.5,.02,i*2-9)),S2=S.map((b,i)=>mesh(box(.5,.04,.9,.02),'#fff3cf',1.5,.02,i*2-9));
+loop((t,d)=>{m.update(d);g.position.y=Math.abs(Math.sin(t*Math.PI/.35))*.07;[...S,...S2].forEach(b=>{b.position.z-=d*2.4;if(b.position.z<-9)b.position.z+=18})})</script>

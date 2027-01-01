@@ -1,6 +1,8 @@
 ---
 title: Clip picker page
 use_when: Many clips or photos and only the user knows which to keep, as in a vlog, trip or event, or they say "let me choose" or don't like the clips that were used
+say: Make a page so I can choose my clips
+get: A page with every clip, where you tap what to keep or cut
 source: own chats on this computer, July to December 2026
 author: own notes
 added: 2026-12-28

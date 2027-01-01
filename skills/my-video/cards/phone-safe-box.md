@@ -1,6 +1,8 @@
 ---
 title: Phone safe box for vertical video
 use_when: Placing any word, caption, logo or card in a 9:16 reel, TikTok or Short, or checking one before it is posted
+say: Check that no text is hidden by the TikTok buttons
+get: Text and faces kept inside the part of the screen people see
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/reels-shared
 author: "@ryansimmpson"
 added: 2026-12-27

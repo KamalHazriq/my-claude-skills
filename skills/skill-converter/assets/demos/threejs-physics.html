@@ -1,0 +1,6 @@
+<!-- uses: three -->
+<script>const{mesh,floor,loop}=stage({bg:'#f3a683',cam:[0,3.9,7.6],at:[0,.9,0]});floor('#ee9974');const W=2.3,C=['#22577a','#f9f4e8','#e4452b','#ffd166','#2f9e83'],wall=new T.MeshStandardMaterial({color:'#fff',transparent:true,opacity:.28});
+[[0,-1.15,W*2+.2,.1],[0,1.15,W*2+.2,.1],[-W-.05,0,.1,2.4],[W+.05,0,.1,2.4]].forEach(([x,z,a,b])=>{mesh(box(a,1.15,b,.04),wall,x,.57,z).castShadow=false});
+const B=[...Array(34)].map((_,i)=>{const r=.27+(i*7%5)*.035,m=mesh(ball(r,28),C[i%5]);return{r,m,p:m.position,v:new T.Vector3()}}),drop=()=>B.forEach((b,i)=>{b.p.set(Math.sin(i*9.1)*1.5,3.2+i*.34,Math.cos(i*5.3)*.7);b.v.set(0,0,0)});let n=-1;const d=new T.Vector3();
+loop((t,h)=>{const k=Math.floor(t/5.5);if(k!=n){n=k;drop()}for(let q=0;q<3;q++){const e=h/3;B.forEach(b=>{b.v.y-=13*e;b.p.addScaledVector(b.v,e);for(const[a,l]of[['x',W],['z',1.1]]){const m=l-b.r;if(Math.abs(b.p[a])>m&&b.p.y<1.3){b.p[a]=Math.sign(b.p[a])*m;b.v[a]*=-.5}}if(b.p.y<b.r){b.p.y=b.r;b.v.y*=-.45;b.v.x*=.985;b.v.z*=.985}});
+for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];d.subVectors(b.p,a.p);const l=d.length(),o=a.r+b.r-l;if(o>0&&l>0){d.divideScalar(l);a.p.addScaledVector(d,-o/2);b.p.addScaledVector(d,o/2);const w=(a.v.dot(d)-b.v.dot(d))*.7;if(w>0){a.v.addScaledVector(d,-w);b.v.addScaledVector(d,w)}}}}})</script>

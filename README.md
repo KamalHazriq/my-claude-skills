@@ -30,6 +30,8 @@ It never replaces a skill that is already there.
 
 **Online: https://kamalhazriq.github.io/my-claude-skills/**
 
+Pick a job (edit a video, make a website, 3D and so on) or choose In use, New, For later or All. Each of the 109 skills shows a moving demo, what to say, and what you get. Straight to [3D](https://kamalhazriq.github.io/my-claude-skills/skills/my-skill-gallery.html#3d) or [video from code](https://kamalhazriq.github.io/my-claude-skills/skills/my-skill-gallery.html#film).
+
 It also works without internet: download [skills/my-skill-gallery.html](skills/my-skill-gallery.html) and open it in a browser. On the PC it is also in `.claude\skills` in my user folder.
 
 ## What is in here

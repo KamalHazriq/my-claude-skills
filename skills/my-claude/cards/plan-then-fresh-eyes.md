@@ -1,6 +1,8 @@
 ---
 title: Plan first, then fresh eyes
 use_when: Before building an app, a big feature, a long video or anything that takes more than an hour, or when a plan looks finished
+say: Plan this app, then have a fresh Claude check the plan
+get: A plan with its gaps found by a Claude that has not seen the chat
 source: https://github.com/google/elephant-goldfish-model
 author: "Google's Elephant-Goldfish Model, found through @agenticbypunit. Planning prompt from @duncanrogoff"
 added: 2026-12-27

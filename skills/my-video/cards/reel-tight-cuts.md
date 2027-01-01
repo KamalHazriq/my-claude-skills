@@ -1,6 +1,8 @@
 ---
 title: Cut pauses, ums and retakes
 use_when: A raw talking clip for a reel is slow or full of restarts and must become short and tight before anything else is added
+say: Cut the pauses and ums from talk.mp4
+get: The same talk, much shorter, with only the good words left
 source: https://www.instagram.com/p/DegOQG6Tydw/
 author: "@aidendjohnston and @madiyarbegenov"
 added: 2026-12-27

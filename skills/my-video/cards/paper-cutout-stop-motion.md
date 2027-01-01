@@ -1,6 +1,8 @@
 ---
 title: Paper cut-outs in stop motion
 use_when: A faceless explainer, travel intro or story should feel handmade: paper collage, stickers, torn edges, scrapbook
+say: Turn my trip photos into paper cut-outs
+get: Photo stickers that move like stop motion
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/paper-cutout-explainer
 author: "@ryansimmpson"
 added: 2026-12-27

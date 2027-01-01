@@ -1,0 +1,4 @@
+<!-- uses: three -->
+<script>const{mesh,floor,loop}=stage({bg:'#f6cdb6',cam:[0,3.4,8.4]});floor('#f3bfa4');
+const a=mesh(box(1.5),'#e4452b',-2.2,.75),b=mesh(ball(.85),'#1f5f8b',0,.85),c=mesh(new T.ConeGeometry(.9,1.8,64),'#f0a21a',2.2,.9);
+loop(t=>{a.rotation.y=t*.9;b.position.y=.85+Math.abs(Math.sin(t*2.6))*1.1;c.scale.y=1+Math.sin(t*2.6)*.12;c.position.y=.9*c.scale.y})</script>

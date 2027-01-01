@@ -1,6 +1,8 @@
 ---
 title: Prompt for handing over a repo
 use_when: The user pastes a GitHub link and wants something built with it, or asks how to use a repo they found
+say: Help me use this GitHub project. Write the prompt for me
+get: A short prompt with the link, the goal and how to know it is done
 source: https://docs.google.com/document/d/1gKCfs6tiDDJ6u9COaCk8Amgn52lzJ1C0d1HvDwgH6xM/edit
 author: "Free guide, list by @maxinspo"
 added: 2026-12-27

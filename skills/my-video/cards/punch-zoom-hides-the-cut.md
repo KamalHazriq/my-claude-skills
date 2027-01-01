@@ -1,6 +1,8 @@
 ---
 title: Punch zoom hides the jump cut
 use_when: A talking clip has jump cuts that look like mistakes, or one camera should feel like two, or a line needs extra weight
+say: Hide the jump cuts in my talking clip
+get: Small zooms on each cut, so it feels like two cameras
 source: https://www.instagram.com/p/DgXo3X7DfxM/
 author: "@madiyarbegenov, with zooms measured from @aidendjohnston"
 added: 2026-12-27

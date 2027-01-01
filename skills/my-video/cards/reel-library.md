@@ -1,6 +1,8 @@
 ---
 title: A reel library Claude can search
 use_when: The user makes reels often and loses time looking for clips, music or a first line, or wants Claude to pick them
+say: Save this hook and this song to my reel library
+get: Your clips, songs and first lines in one list Claude can search
 source: https://www.instagram.com/p/DegOQG6Tydw/
 author: "@aidendjohnston"
 added: 2026-12-27

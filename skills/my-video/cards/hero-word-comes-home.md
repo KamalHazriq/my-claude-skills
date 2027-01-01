@@ -1,6 +1,8 @@
 ---
 title: Hero word shrinks into its line
 use_when: A faceless promo or explainer where the narration is the headline, and one word per sentence should hit hard
+say: Make the big word shrink into its sentence
+get: One huge word that lands in its place in the line
 source: https://github.com/ryansimmpson/reels-edit/tree/main/skills/product-launch-promo
 author: "@ryansimmpson"
 added: 2026-12-27

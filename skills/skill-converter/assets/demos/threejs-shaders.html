@@ -1,0 +1,6 @@
+<!-- uses: three -->
+<script>const{mesh,loop}=stage({bg:'#fbe3c8',cam:[0,0,6.4],at:[0,0,0]});const u={t:{value:0}};
+const N='vec3 h(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5)*2.-1.;}float n(vec3 p){vec3 i=floor(p),f=fract(p),w=f*f*(3.-2.*f);float r=0.;for(int k=0;k<8;k++){vec3 c=vec3(k&1,(k>>1)&1,(k>>2)&1);vec3 m=mix(1.-w,w,c);r+=m.x*m.y*m.z*dot(h(i+c),f-c);}return r;}';
+const m=new T.ShaderMaterial({uniforms:u,vertexShader:N+'uniform float t;varying float d;varying vec3 v;void main(){d=n(normal*1.7+t*.45);vec3 p=position+normal*d*.95;v=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+fragmentShader:'varying float d;varying vec3 v;void main(){float k=smoothstep(-.35,.4,d);vec3 c=mix(vec3(.05,.3,.33),vec3(.93,.33,.2),smoothstep(0.,.55,k));c=mix(c,vec3(1.,.83,.45),smoothstep(.55,1.,k));float l=.72+.42*dot(normalize(v),normalize(vec3(.4,.8,.6)));gl_FragColor=vec4(pow(c*l,vec3(.85)),1.);}'});
+const b=mesh(new T.IcosahedronGeometry(1.45,48),m);b.castShadow=false;loop(t=>{u.t.value=t*1.5;b.rotation.y=t*.25})</script>

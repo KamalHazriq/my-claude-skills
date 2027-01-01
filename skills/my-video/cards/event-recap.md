@@ -1,6 +1,8 @@
 ---
 title: Event recap from real numbers
 use_when: An event, trip, course or app launch is over and the user wants a recap or "wrapped" style video or slides from photos, a spreadsheet or app data
+say: Make a recap video of our event from these photos and numbers
+get: A recap with real photos and a few true numbers
 source: own chats on this computer, July to December 2026
 author: own notes
 added: 2026-12-28
