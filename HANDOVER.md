@@ -15,7 +15,7 @@ The user collects tips from Instagram, TikTok, YouTube and documents. They paste
 
 The tool for this is a skill called `skill-converter`, made for this user. It is installed on their PC and copied in this repo.
 
-**State now:** two batches of links are finished, and the user's own earlier chats were searched for good ways of working. 36 cards on 7 shelves and 2 whole skills are saved. The user's 71 other skills are in `more-skills/` or fetched by one command, and all of them are in the gallery. On 1 January 2027 the gallery got filters, and a demo with "say this" and "you get" for all 109 skills. Nothing is half done. The next thing that happens is that the user pastes more links or files.
+**State now:** two batches of links are finished, and the user's own earlier chats were searched for good ways of working. 36 cards on 7 shelves and 2 whole skills are saved. The user's 71 other skills are in `more-skills/` or fetched by one command, and all of them are in the gallery. On 1 January 2027 the gallery got filters, and a demo with "say this" and "you get" for all 109 skills. Nothing is half done. **Next:** the user will send all the TikToks and Instagram Reels they saved about Claude skills. They said "not now, I'll give it later", so wait for them. `scripts/pile.py` is ready for it: see "A big pile" in `skills/skill-converter/SKILL.md`. Run `pile.py list` on the PC first, in case a pile is half done.
 
 ## 2. Do this first
 
@@ -60,6 +60,7 @@ The installed skills belong to the Windows user, not to a Claude account. Changi
 | Whole skills | `~/.claude/skills/sound-designer/` and `frontend-god-mode/` |
 | Clip picker tool | `~/.claude/skills/my-video/tools/clip_picker.py` |
 | Design notes for the gallery page | `~/.claude/skills/skill-converter/DESIGN.md`. Read it before changing the look |
+| The pile of saved links still to read | `~/.claude/skill-pile.json`. On the PC only. Never copy it into this repo |
 | The gallery | `~/.claude/skills/my-skill-gallery.html`. Online at https://kamalhazriq.github.io/my-claude-skills/ |
 | This repo | `~/Documents/CODING/my-claude-skills/` |
 | Mark's original sound prompt | `sources/` inside that folder. On the PC only, because it is his text. It already became `sound-designer` |

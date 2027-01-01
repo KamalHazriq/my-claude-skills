@@ -180,3 +180,5 @@ Word for word, in order. Tracking codes at the end of links are left out.
 22. > what skills i dont use?
 
 23. > do number 2 and 3, and for like number 1, the one like 3JS and Remotion, I probably will use it later. Can you just let me see it? Yes, can upgrade the gallery.
+
+24. > After this, I plan to give you all the TikToks and Instagram Reels that I have saved Claude skills. Can you do that? But not now. I'll give it later. Just prepare for it.
